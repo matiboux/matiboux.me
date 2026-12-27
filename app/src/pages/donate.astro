@@ -8,10 +8,65 @@ const title = _({
 	en: 'Donate',
 	fr: 'Faire un don',
 })
+const description = _({
+	en: 'Support my work with a donation or a referral code',
+	fr: 'Soutenez mon travail avec un don ou un code de parrainage',
+})
+
+// Keep the accounts in sync with .github/FUNDING.yml
+const platforms = [
+	{
+		name: 'GitHub Sponsors',
+		href: 'https://github.com/sponsors/matiboux',
+		icon: 'fab fa-github',
+		text: _({
+			en: 'One-time or monthly, with your GitHub account.',
+			fr: 'Ponctuel ou mensuel, avec votre compte GitHub.',
+		}),
+	},
+	{
+		name: 'Ko-fi',
+		href: 'https://ko-fi.com/matiboux',
+		icon: 'fas fa-mug-hot',
+		text: _({
+			en: 'Buy me a coffee.',
+			fr: 'Offrez-moi un café.',
+		}),
+	},
+	{
+		name: 'Liberapay',
+		href: 'https://liberapay.com/Matiboux',
+		icon: 'fas fa-hand-holding-heart',
+		text: _({
+			en: 'Recurring donations on an open-source platform.',
+			fr: 'Des dons récurrents sur une plateforme open-source.',
+		}),
+	},
+	{
+		name: 'PayPal',
+		href: 'https://www.paypal.me/Matioz/',
+		icon: 'fab fa-paypal',
+		text: _({
+			en: 'A direct one-time donation.',
+			fr: 'Un don ponctuel en direct.',
+		}),
+	},
+]
+
+const wallets = [
+	{ name: 'Bitcoin (BTC)', icon: 'fab fa-bitcoin', address: '1AFZmdryDeGwy6rcg3UhgSN6bGm6SYYj5t' },
+	{ name: 'Ethereum (ETH)', icon: 'fab fa-ethereum', address: '0x0d638b30dd99E88EAF884c58b2a012bf4CBB6563' },
+	{ name: 'The Open Network (TON)', icon: 'fas fa-gem', address: 'UQDuh6BHuNXfUe4l_rK4_nqVabQmO1CYePenOU_4Ew-6Vf3z' },
+	{ name: 'Stellar Lumens (XLM)', icon: 'fas fa-rocket', address: 'GDOWRMHB3B6ODOUDKQEJ3ZBS2U5SX6WYLPWQWDTEQQF36462FBH3UTUJ' },
+]
+
+const copyLabel = _({ en: 'Copy', fr: 'Copier' })
+const copiedLabel = _({ en: 'Copied!', fr: 'Copié !' })
 ---
 
 <Default
 	title={title}
+	description={description}
 	containerClass='mw-md'
 >
 
@@ -40,54 +95,34 @@ const title = _({
 			'fr': 'Faites n\'importe quel don ! Ajoutez un petit message si vous voulez.',
 		})} />
 	</p>
-	<p>
+
+	<div class="row">
+		{platforms.map(platform =>
+			<div class="col-sm-6 mb-3">
+				<a href={platform.href} class="platform d-block h-100 p-3 rounded text-decoration-none" target="_blank" rel="noopener">
+					<b class="d-block"><i class={`${platform.icon} fa-fw`}></i> {platform.name}</b>
+					<small>{platform.text}</small>
+				</a>
+			</div>
+		)}
+	</div>
+
+	<h3 class="h5 mt-3">
 		<Fragment set:html={_({
-			'en': 'Use conventional services:',
-			'fr': 'Utilisez des services conventionnels :',
+			'en': 'Cryptocurrencies',
+			'fr': 'Cryptomonnaies',
 		})} />
-	</p>
-	<p>
-		<a href="https://www.paypal.me/Matioz/" class="btn btn-primary btn-sm" target="_blank"><i class="fab fa-paypal fa-fw"></i> Paypal.me</a>
-		<a href="https://ko-fi.com/A7371UX0" class="btn btn-info btn-sm" target="_blank"><i class="fas fa-mug-hot fa-fw"></i> Ko-Fi</a>
-		<!-- <a href="https://www.patreon.com/Matiboux" class="btn btn-danger btn-sm disabled" target="_blank"><i class="fab fa-patreon fa-fw"></i> Patreon</a> -->
-	</p>
-	<p>
-		<Fragment set:html={_({
-			'en': 'Or use my cryptocurrency addresses:',
-			'fr': 'Ou utilisez mes adresses de cryptomonnaie :',
-		})} />
-	</p>
-	<ul>
-		<!-- <li><i class="fab fa-bitcoin fa-fw"></i> Bitcoin (BTC): <code>32PMeTKpFSyzEzhmXUKv6qcG2ZFM2uaiDm</code></li> -->
-		<li>
-			<i class="fab fa-bitcoin fa-fw"></i>
-			Bitcoin (BTC)<Fragment set:html={_({
-				'en': ':',
-				'fr': ' :',
-			})} />
-			<code>1AFZmdryDeGwy6rcg3UhgSN6bGm6SYYj5t</code>
-		</li>
-		<li>
-			<i class="fab fa-ethereum fa-fw"></i> Etherium (ETH)<Fragment set:html={_({
-				'en': ':',
-				'fr': ' :',
-			})} />
-			<code>0x0d638b30dd99E88EAF884c58b2a012bf4CBB6563</code>
-		</li>
-		<li>
-			The Open Network (TON)<Fragment set:html={_({
-				'en': ':',
-				'fr': ' :',
-			})} />
-			<code>UQDuh6BHuNXfUe4l_rK4_nqVabQmO1CYePenOU_4Ew-6Vf3z</code>
-		</li>
-		<li>
-			Stellar Lumens (XLM)<Fragment set:html={_({
-				'en': ':',
-				'fr': ' :',
-			})} />
-			<code>GDOWRMHB3B6ODOUDKQEJ3ZBS2U5SX6WYLPWQWDTEQQF36462FBH3UTUJ</code>
-		</li>
+	</h3>
+	<ul class="list-unstyled">
+		{wallets.map(wallet =>
+			<li class="mb-3">
+				<div><i class={`${wallet.icon} fa-fw`}></i> {wallet.name}</div>
+				<code class="text-break mr-2">{wallet.address}</code>
+				<button type="button" class="copy btn btn-outline-light btn-sm" data-copy={wallet.address} data-copied={copiedLabel} hidden>
+					{copyLabel}
+				</button>
+			</li>
+		)}
 	</ul>
 	<hr />
 
@@ -124,13 +159,13 @@ const title = _({
 				'en': 'For buying games:',
 				'fr': 'Pour acheter des jeux :',
 			})} />
-			<a href="https://www.instant-gaming.com/igr/Matiboux/" class="btn btn-secondary btn-sm" target="_blank">
+			<a href="https://www.instant-gaming.com/igr/Matiboux/" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
 				Instant-Gaming
 			</a>
-			<a href="https://www.g2a.com/r/matiboux" class="btn btn-secondary btn-sm" target="_blank">
+			<a href="https://www.g2a.com/r/matiboux" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
 				G2A
 			</a>
-			<a href="https://plus.g2a.com/r/matiboux" class="btn btn-secondary btn-sm" target="_blank">
+			<a href="https://plus.g2a.com/r/matiboux" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
 				G2A Plus
 			</a>
 		</li>
@@ -156,7 +191,7 @@ const title = _({
 				'en': 'For a new subscription:',
 				'fr': 'Pour une nouvelle souscription :',
 			})} />
-			<a href="https://www.humblebundle.com/subscription?refc=E6Zs1K" class="btn btn-danger btn-sm" target="_blank">
+			<a href="https://www.humblebundle.com/subscription?refc=E6Zs1K" class="btn btn-danger btn-sm" target="_blank" rel="noopener">
 				Humble Choice
 			</a>
 			(Humble Bundle)
@@ -166,7 +201,7 @@ const title = _({
 				'en': 'For buying:',
 				'fr': 'Pour acheter :',
 			})} />
-			<a href="https://robertsspaceindustries.com/enlist?referral=STAR-XZ6C-RP3C" class="btn btn-dark btn-sm" target="_blank">
+			<a href="https://robertsspaceindustries.com/enlist?referral=STAR-XZ6C-RP3C" class="btn btn-dark btn-sm" target="_blank" rel="noopener">
 				Star Citizen / Squadron 42
 			</a>
 			(Roberts Space Industries). <br />
@@ -178,3 +213,30 @@ const title = _({
 	</ul>
 
 </Default>
+
+<script>
+	// Copy buttons stay hidden when the clipboard is unavailable (no JS, insecure context)
+	if (navigator.clipboard)
+	{
+		for (const button of document.querySelectorAll<HTMLButtonElement>('button.copy'))
+		{
+			const label = button.textContent
+			let timeout: number | undefined
+
+			button.hidden = false
+			button.addEventListener('click', async () =>
+				{
+					await navigator.clipboard.writeText(button.dataset['copy']!)
+					button.textContent = button.dataset['copied']!
+					window.clearTimeout(timeout)
+					timeout = window.setTimeout(() => button.textContent = label, 2000)
+				})
+		}
+	}
+</script>
+
+<style>
+.platform { background: #2c2c2c; border: 1px solid #404040; color: #f0f0f0 }
+.platform:hover, .platform:focus { background: #343434; border-color: #50a0f0; color: #f0f0f0 }
+.platform small { color: #c0c0c0 }
+</style>

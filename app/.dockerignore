@@ -32,9 +32,11 @@
 # -- Application rules:
 
 # Node.js
+**/.coverage/
 **/.pnpm-store/
 **/dist/
 **/node_modules/
+**/tsconfig*.tsbuildinfo
 
 # Astro
 **/.astro/
@@ -46,10 +48,14 @@
 **/playwright/.cache/
 **/test-results/
 
+# Generated source files
+**/generated/
+
 # -- Service rules:
 
 # All services
-data/
+data/*
+!data/.gitkeep
 **/.env*
 
 # -- Docker rules:

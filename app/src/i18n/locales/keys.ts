@@ -1,7 +1,6 @@
 import type { DefaultLocale } from '~/i18n/types.d.ts'
 
 export const localeKeys = [
-	'Hello, world!',
 	// Global
 	'Back to home page',
 	'and',

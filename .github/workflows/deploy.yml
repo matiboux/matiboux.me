@@ -55,7 +55,7 @@ jobs:
       # Initialization steps
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Dependency steps
 
@@ -145,7 +145,7 @@ jobs:
           echo '::endgroup::'
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-app
           path: ./app/dist
@@ -161,7 +161,7 @@ jobs:
       # Dependency steps
 
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       # Execution steps
 
@@ -198,7 +198,7 @@ jobs:
           echo '::endgroup::'
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-v1
           path: ./v1/dist
@@ -214,7 +214,7 @@ jobs:
       # Dependency steps
 
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       # Execution steps
 
@@ -251,7 +251,7 @@ jobs:
           echo '::endgroup::'
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-v2
           path: ./v2/dist
@@ -273,7 +273,7 @@ jobs:
       # Execution steps
 
       - name: Download GitHub Pages artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           # Expected artifact names:
           # - github-pages-app
@@ -302,7 +302,7 @@ jobs:
           echo '::endgroup::'
 
       - name: Upload merged GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./app/dist
 
@@ -336,7 +336,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Delete GitHub Pages artifact
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
           ARTIFACT_PATTERN: '^github-pages$'

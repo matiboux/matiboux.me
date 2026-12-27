@@ -54,7 +54,7 @@ const {
 					(
 						item.category == 'domain' &&
 						<a class="category badge badge-pill badge-secondary" href="#"><i class="fas fa-globe fa-fw"></i> Domain</a>
-					)}
+					)}{' '}
 
 					{(
 						item.status == 'active' &&
@@ -83,7 +83,7 @@ const {
 					(
 						item.status == 'dead' &&
 						<a class="badge badge-pill badge-danger" href="#"><i class="fas fa-times fa-fw"></i> Dead</a>
-					)}
+					)}{' '}
 
 					{item.opensource &&
 						<a class="badge badge-pill badge-info" href="#"><i class="fas fa-code-branch fa-fw"></i> Open source</a>

@@ -49,7 +49,7 @@ const {
 					<div class:list={['item', item.visible === false ? 'toggle' : undefined]} style={item.visible === false ? 'display: none' : undefined}>
 						<div class="content">
 							<h4>
-								{item.title}
+								{item.title}{' '}
 								{item.link &&
 									<small class="d-print-none"><a href={item.link} target="_blank" rel="noopener"><i class="fas fa-external-link-alt fa-fw"></i></a></small>
 								}
@@ -115,7 +115,7 @@ const {
 																		<Fragment set:html={item} />
 																	</li>
 																	: <li>
-																		<Fragment set:html={item.text} />
+																		<Fragment set:html={item.text} />{' '}
 																		{item.link &&
 																			<small class="d-print-none"><a href={item.link}><i class="fas fa-external-link-alt fa-fw"></i></a></small>
 																		}

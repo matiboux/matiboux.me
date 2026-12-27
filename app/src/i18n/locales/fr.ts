@@ -3,7 +3,6 @@ import type { Diff } from '~/i18n/types.d.ts'
 import type { DefaultLocaleKeys } from './types.d.ts'
 
 const locale = {
-	'Hello, world!': 'Bonjour, monde !',
 	// Global
 	'Back to home page': 'Retour à la page d\'accueil',
 	'and': 'et',

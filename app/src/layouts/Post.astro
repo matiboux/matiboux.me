@@ -28,6 +28,7 @@ const defaultAuthor = 'Matiboux'
 				.toLocaleDateString(Astro.currentLocale, { year: 'numeric', month: 'long', day: 'numeric' })
 			} />
 		}
+		{' '}
 
 		{Astro.props.frontmatter.author &&
 			<Fragment set:html={`by ${Astro.props.frontmatter.author}`} /> ||
@@ -39,7 +40,7 @@ const defaultAuthor = 'Matiboux'
 
 	{Astro.props.frontmatter.tags &&
 		<small>
-			<i class="fas fa-tag fa-fw" data-toggle="tooltip" data-placement="left" title="Tags"></i>
+			<i class="fas fa-tag fa-fw" data-toggle="tooltip" data-placement="left" title="Tags"></i>{' '}
 			Tags: <em><Fragment set:html={Astro.props.frontmatter.tags.join('</em>, <em>')} /></em>
 		</small>
 	}

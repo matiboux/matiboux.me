@@ -1,6 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 
 import Default from '~/layouts/Default.astro'
 
@@ -9,7 +9,7 @@ const _ = i18nFactory(Astro.currentLocale as any)
 const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
 
 import aboutYml from '~/data/about.yml?raw'
-const about = yaml.load(aboutYml) as any
+const about = load(aboutYml) as any
 
 const title = _({
 	en: 'About me',

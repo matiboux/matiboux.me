@@ -33,60 +33,60 @@ const {
 
 					{(
 						item.category == 'personal' &&
-						<a class="badge badge-pill badge-primary" href="#"><i class="fas fa-user fa-fw"></i> Personal</a>
+						<a class="badge rounded-pill text-bg-primary" href="#"><i class="fas fa-user fa-fw"></i> Personal</a>
 					) ||
 					(
 						item.category == 'work' &&
-						<a class="badge badge-pill badge-success" href="#"><i class="fas fa-briefcase fa-fw"></i> Work</a>
+						<a class="badge rounded-pill text-bg-success" href="#"><i class="fas fa-briefcase fa-fw"></i> Work</a>
 					) ||
 					(
 						item.category == 'school' &&
-						<a class="badge badge-pill badge-info" href="#"><i class="fas fa-university fa-fw"></i> School</a>
+						<a class="badge rounded-pill text-bg-info" href="#"><i class="fas fa-university fa-fw"></i> School</a>
 					) ||
 					(
 						item.category == 'knowledge' &&
-						<a class="badge badge-pill badge-secondary" href="#"><i class="fas fa-graduation-cap fa-fw"></i> Knowledge</a>
+						<a class="badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-graduation-cap fa-fw"></i> Knowledge</a>
 					) ||
 					(
 						item.category == 'award' &&
-						<a class="category badge badge-pill badge-primary" href="#"><i class="fas fa-award fa-fw"></i> Award</a>
+						<a class="category badge rounded-pill text-bg-primary" href="#"><i class="fas fa-award fa-fw"></i> Award</a>
 					) ||
 					(
 						item.category == 'domain' &&
-						<a class="category badge badge-pill badge-secondary" href="#"><i class="fas fa-globe fa-fw"></i> Domain</a>
+						<a class="category badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-globe fa-fw"></i> Domain</a>
 					)}
 
 					{(
 						item.status == 'active' &&
-						<a class="badge badge-pill badge-primary" href="#"><i class="fas fa-star fa-fw"></i> Active</a>
+						<a class="badge rounded-pill text-bg-primary" href="#"><i class="fas fa-star fa-fw"></i> Active</a>
 					) ||
 					(
 						item.status == 'finished' &&
-						<a class="badge badge-pill badge-success" href="#"><i class="fas fa-check fa-fw"></i> Finished</a>
+						<a class="badge rounded-pill text-bg-success" href="#"><i class="fas fa-check fa-fw"></i> Finished</a>
 					) ||
 					(
 						item.status == 'standby' &&
-						<a class="badge badge-pill badge-secondary" href="#"><i class="fas fa-pause fa-fw"></i> Standby</a>
+						<a class="badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-pause fa-fw"></i> Standby</a>
 					) ||
 					(
 						item.status == 'inactive' &&
-						<a class="badge badge-pill badge-warning" href="#"><i class="far fa-star fa-fw"></i> Inactive</a>
+						<a class="badge rounded-pill text-bg-warning" href="#"><i class="far fa-star fa-fw"></i> Inactive</a>
 					) ||
 					(
 						item.status == 'replaced' &&
-						<a class="badge badge-pill badge-secondary" href="#"><i class="fas fa-times fa-fw"></i> Replaced</a>
+						<a class="badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-times fa-fw"></i> Replaced</a>
 					) ||
 					(
 						item.status == 'left' &&
-						<a class="badge badge-pill badge-danger" href="#"><i class="fas fa-sign-out-alt fa-fw"></i> Left</a>
+						<a class="badge rounded-pill text-bg-danger" href="#"><i class="fas fa-sign-out-alt fa-fw"></i> Left</a>
 					) ||
 					(
 						item.status == 'dead' &&
-						<a class="badge badge-pill badge-danger" href="#"><i class="fas fa-times fa-fw"></i> Dead</a>
+						<a class="badge rounded-pill text-bg-danger" href="#"><i class="fas fa-times fa-fw"></i> Dead</a>
 					)}
 
 					{item.opensource &&
-						<a class="badge badge-pill badge-info" href="#"><i class="fas fa-code-branch fa-fw"></i> Open source</a>
+						<a class="badge rounded-pill text-bg-info" href="#"><i class="fas fa-code-branch fa-fw"></i> Open source</a>
 					}
 				</div>
 

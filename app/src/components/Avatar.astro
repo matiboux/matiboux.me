@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 
 import avatar from '~/assets/avatar.jpg'
 
 import aboutYml from '~/data/about.yml?raw'
-const about = yaml.load(aboutYml) as any
+const about = load(aboutYml) as any
 
 export interface Props
 {

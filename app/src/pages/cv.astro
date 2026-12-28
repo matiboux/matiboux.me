@@ -1,6 +1,6 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n'
-import yaml from 'js-yaml'
+import { load } from 'js-yaml'
 
 import Default from '~/layouts/Default.astro'
 import LoadCVGroup from '~/components/LoadCVGroup.astro'
@@ -12,8 +12,8 @@ const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defa
 import aboutYml from '~/data/about.yml?raw'
 import cvYml from '~/data/cv.yml?raw'
 import Avatar from '../components/Avatar.astro'
-const about = yaml.load(aboutYml) as any
-const cv = yaml.load(cvYml) as any
+const about = load(aboutYml) as any
+const cv = load(cvYml) as any
 
 const title = _({
 	en: 'Curriculum Vitae',
@@ -37,23 +37,23 @@ const description = _({
 			'fr': 'À propos de moi',
 		})} />
 		<div class="cv-about pb-2">
-			<div class="media">
+			<div class="media d-flex">
 				{about.avatar &&
 					(
 						about.avatar.src &&
-						<img src={about.avatar.src} class="about-avatar mr-3" alt={about.avatar.alt || undefined} />
+						<img src={about.avatar.src} class="about-avatar me-3" alt={about.avatar.alt || undefined} />
 					) ||
 					(
 						about.avatar.file &&
-						<Avatar class="about-avatar mr-3" />
+						<Avatar class="about-avatar me-3" />
 					) ||
 					(
 						about.avatar &&
-						<img src={about.avatar} class="about-avatar mr-3" />
+						<img src={about.avatar} class="about-avatar me-3" />
 					)
 				}
 
-				<div class="media-body">
+				<div class="flex-grow-1">
 
 					{about.name &&
 						<h5 class="mt-0">{about.name}</h5>

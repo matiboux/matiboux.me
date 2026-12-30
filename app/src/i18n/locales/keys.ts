@@ -10,7 +10,7 @@ export const localeKeys = [
 	'Made with love by',
 	// Legal
 	'Legal',
-	'Legally responsible',
+	'Responsible person',
 	'Owner, webmaster, data controller and DPO',
 	'Hosting provider',
 	// Privacy

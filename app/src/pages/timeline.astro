@@ -14,83 +14,75 @@ const title = _({
 	'en': 'Work Timeline',
 	'fr': 'Chronologie de travail',
 })
+
+const legend = [
+	{ icon: 'fas fa-code', label: _({ en: 'Programming languages', fr: 'Langages de programmation' }) },
+	{ icon: 'fas fa-toolbox', label: _({ en: 'Tools, Frameworks', fr: 'Outils, Frameworks' }) },
+	{ icon: 'fas fa-tag', label: _({ en: 'Tags', fr: 'Étiquettes' }) },
+	{ icon: 'fas fa-book', label: _({ en: 'Libraries', fr: 'Bibliothèques' }) },
+	{ icon: 'fas fa-cube', label: _({ en: 'Packages, Artifacts', fr: 'Paquets, Artéfacts' }) },
+	{ icon: 'fas fa-cog', label: _({ en: 'Automation, Tests (CI/CD)', fr: 'Automatisation, Tests (CI/CD)' }) },
+]
 ---
 
 <Default
 	title={title}
+	containerClass='max-w-4xl'
 >
 
-	<form action="#" id="timelineSearch" class="d-flex flex-wrap align-items-center mb-3">
-		<div class="me-3 mb-1">
-			<input class="form-control form-control-sm w-auto" type="text" name="searchField" placeholder={_({
+	<form action="#" id="timelineSearch" class="mb-10 flex flex-wrap items-center gap-x-4 gap-y-3" role="search">
+		<label class="flex min-w-48 flex-1 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 focus-within:border-accent">
+			<i class="fas fa-search text-muted"></i>
+			<input class="w-full bg-transparent outline-none" type="search" name="searchField" aria-label={_({
+				'en': 'Search...',
+				'fr': 'Rechercher...'
+			})} placeholder={_({
 				'en': 'Search...',
 				'fr': 'Rechercher...'
 			})} />
-		</div>
-		<button type="reset" class="btn btn-secondary btn-sm me-3 mb-1">
+		</label>
+		<button type="reset" class="btn">
 			{_({
 				'en': 'Reset',
 				'fr': 'Réinitialiser'
 			})}
 		</button>
-		<div class="form-check">
-			<input class="form-check-input" type="checkbox" name="searchTagsOnly" id="searchTagsOnly" />
-			<label class="form-check-label" for="searchTagsOnly">
-				{_({
-					'en': 'Search tags only',
-					'fr': 'Rechercher uniquement les étiquettes'
-				})}
-			</label>
-		</div>
+		<label class="flex items-center gap-2 text-sm text-muted">
+			<input class="size-4 accent-accent" type="checkbox" name="searchTagsOnly" id="searchTagsOnly" />
+			{_({
+				'en': 'Search tags only',
+				'fr': 'Rechercher uniquement les étiquettes'
+			})}
+		</label>
+		<p class="w-full text-sm text-muted" aria-live="polite">
+			<span id="timelineCount">{timeline.length}</span>{' '}
+			{_({
+				'en': 'entries',
+				'fr': 'entrées',
+			})}
+		</p>
 	</form>
 
 	<LoadTimeline items={timeline} />
 
-	<div class="legend">
-		<p>
+	<p id="timelineEmpty" class="card text-center text-muted" hidden>
+		{_({
+			'en': 'No entry matches your search.',
+			'fr': 'Aucune entrée ne correspond à votre recherche.',
+		})}
+	</p>
+
+	<div class="mt-6 border-t border-line pt-6 text-sm text-muted">
+		<p class="mb-3">
 			{_({
 				'en': 'The meaning of most icons:',
 				'fr': 'La signification de la plupart des icônes :',
 			})}
 		</p>
-		<ul>
-			<li>
-				<i class="fas fa-code fa-fw"></i>{' '}
-				{_({
-					'en': 'Programming languages',
-					'fr': 'Langages de programmation',
-				})}
-			</li>
-			<li>
-				<i class="fas fa-toolbox fa-fw"></i>{' '}
-				{_({
-					'en': 'Tools, Frameworks',
-					'fr': 'Outils, Frameworks',
-				})}
-			</li>
-			<li>
-				<i class="fas fa-tag fa-fw"></i>{' '}
-				{_({
-					'en': 'Tags',
-					'fr': 'Étiquettes',
-				})}
-			</li>
-		</ul>
-		<ul>
-			<li>
-				<i class="fas fa-cube fa-fw"></i>{' '}
-				{_({
-					'en': 'Packages, Artifacts',
-					'fr': 'Paquets, Artéfacts',
-				})}
-			</li>
-			<li>
-				<i class="fas fa-cog fa-fw"></i>{' '}
-				{_({
-					'en': 'Automation, Tests (CI/CD)',
-					'fr': 'Automatisation, Tests (CI/CD)',
-				})}
-			</li>
+		<ul class="flex flex-wrap gap-x-5 gap-y-2">
+			{legend.map(entry =>
+				<li><i class={`${entry.icon} fa-fw`}></i> {entry.label}</li>
+			)}
 		</ul>
 	</div>
 
@@ -99,23 +91,22 @@ const title = _({
 <script>
 	function icontainsFilter(arg: string)
 	{
-		return (e: HTMLElement) => e.innerText.toLowerCase().includes(arg.toLowerCase())
+		return (e: HTMLElement) => e.textContent!.trim().toLowerCase().includes(arg.toLowerCase())
 	}
 
 	function iequalsFilter(arg: string)
 	{
-		return (e: HTMLElement) => e.innerText.toLowerCase() === arg.toLowerCase()
+		return (e: HTMLElement) => e.textContent!.trim().toLowerCase() === arg.toLowerCase()
 	}
 
 	function searchHandler(value: string)
 	{
-		const items = document.querySelectorAll<HTMLElement>('.timeline-items .item')
-		items.forEach(item => item.style.display = 'none')
+		const items = Array.from(document.querySelectorAll<HTMLElement>('.timeline-items .item'))
+		let matches: (HTMLElement | null)[] = items
 
 		if (typeof(value) != 'string' || value == '')
 		{
 			window.history.pushState(null, document.title, document.location.pathname)
-			items.forEach(item => item.style.display = 'block')
 		}
 		else
 		{
@@ -123,7 +114,7 @@ const title = _({
 
 			const colonindex = value.indexOf(':')
 			let selector = value.slice(0, colonindex > 0 ? colonindex : 0)
-			let search = value.slice(colonindex + 1)
+			const search = value.slice(colonindex + 1)
 
 			if (
 				selector == '' &&
@@ -133,38 +124,43 @@ const title = _({
 				selector = 'tag'
 			}
 
-			selector.replace(' ', '_')
-
 			if (!selector)
 			{
-				Array.from(items)
-					.filter(icontainsFilter(search))
-					.forEach(item => item.style.display = 'block')
-			}
-			else if (selector == 'language')
-			{
-				Array.from(items)
-				.flatMap(item => Array.from(item.querySelectorAll<HTMLElement>(`.${selector}`)))
-					.filter(iequalsFilter(value.slice(value.indexOf(':') + 1)))
-					.map(item => item.closest<HTMLElement>('.item'))
-					.forEach(item => item && (item.style.display = 'block'))
+				matches = items.filter(icontainsFilter(search))
 			}
 			else
 			{
-				Array.from(items)
-				.flatMap(item => Array.from(item.querySelectorAll<HTMLElement>(`.${selector}`)))
-					.filter(icontainsFilter(value.slice(value.indexOf(':') + 1)))
-					.map(item => item.closest<HTMLElement>('.item'))
-					.forEach(item => item && (item.style.display = 'block'))
+				matches = items
+					.flatMap(item => Array.from(item.querySelectorAll<HTMLElement>(`.${selector}`)))
+					.filter(selector == 'language' ? iequalsFilter(search) : icontainsFilter(search))
+					.map(element => element.closest<HTMLElement>('.item'))
 			}
+		}
+
+		const visible = new Set(matches)
+		items.forEach(item => item.hidden = !visible.has(item))
+
+		const count = document.getElementById('timelineCount')
+		if (count)
+		{
+			count.textContent = String(visible.size)
+		}
+
+		const empty = document.getElementById('timelineEmpty')
+		if (empty)
+		{
+			empty.hidden = visible.size > 0
 		}
 	}
 
 	document.querySelector<HTMLInputElement>('#timelineSearch [name="searchField"]')
-		?.addEventListener('keyup', event =>
+		?.addEventListener('input', event =>
 			{
 				searchHandler((event.currentTarget as HTMLInputElement | null)?.value ?? '')
 			})
+
+	document.querySelector<HTMLFormElement>('#timelineSearch')
+		?.addEventListener('submit', event => event.preventDefault())
 
 	document.querySelector<HTMLInputElement>('#timelineSearch [name="searchTagsOnly"]')
 		?.addEventListener('change', _event =>
@@ -186,7 +182,7 @@ const title = _({
 		const currentTarget = event.currentTarget as HTMLElement | null
 		if (currentTarget)
 		{
-			const value = `${currentTarget.classList.item(0)}:${currentTarget.innerText.trim().toLowerCase()}`
+			const value = `${currentTarget.classList.item(0)}:${currentTarget.textContent!.trim().toLowerCase()}`
 			const searchField = document.querySelector<HTMLInputElement>('#timelineSearch [name="searchField"]')
 
 			if (searchField)
@@ -199,11 +195,7 @@ const title = _({
 	}
 
 	document.querySelectorAll(
-		'.timeline-items .item a.badge, ' +
-		'.timeline-items .item a.language, ' +
-		'.timeline-items .item a.tool, ' +
-		'.timeline-items .item a.library, ' +
-		'.timeline-items .item a.tag'
+		'.timeline-items .item a.chip'
 	).forEach(element => element.addEventListener('click', tagLinkHandler))
 
 	function checkLocation()
@@ -226,6 +218,3 @@ const title = _({
 	checkLocation()
 </script>
 
-<style>
-.legend { color: #c0c0c0; font-size: .8em }
-</style>

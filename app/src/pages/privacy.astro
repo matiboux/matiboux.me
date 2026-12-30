@@ -1,0 +1,80 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n'
+
+import Default from '~/layouts/Default.astro'
+
+import { i18nFactory, defaultLocale } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
+
+const title = _('Privacy policy')
+---
+
+<Default
+	title={title}
+	containerClass='max-w-3xl'
+>
+
+	<div class="space-y-8">
+		<p class="text-muted">
+			{_({ en: 'Last updated: December 30, 2026', fr: 'Dernière mise à jour : 30 décembre 2026' })}
+		</p>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'In short', fr: 'En bref' })}</h2>
+			<p>{_({
+				en: 'This website is designed not to collect personally identifiable information. It has no user accounts and no forms, and it sets no cookies.',
+				fr: 'Ce site est conçu pour ne pas collecter de données permettant de vous identifier. Il ne propose ni compte utilisateur ni formulaire, et ne dépose aucun cookie.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Audience measurement', fr: 'Mesure d\'audience' })}</h2>
+			<p>{_({
+				en: 'Anonymous usage statistics are collected with Umami, an analytics tool hosted by the website owner. They include the pages visited, the referring site, the browser, operating system, type of device, screen size, language and country.',
+				fr: 'Des statistiques de fréquentation anonymes sont collectées avec Umami, un outil de mesure d\'audience hébergé par le propriétaire du site. Elles comprennent les pages visitées, le site de provenance, le navigateur, le système d\'exploitation, le type d\'appareil, la taille de l\'écran, la langue et le pays.',
+			})}</p>
+			<p>{_({
+				en: 'Umami uses no cookies and does not track you across other websites. Your IP address is used to process each visit, but it is not stored with the statistics.',
+				fr: 'Umami n\'utilise pas de cookies et ne vous suit pas sur d\'autres sites. Votre adresse IP sert au traitement de chaque visite, mais n\'est pas conservée avec les statistiques.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Error reports', fr: 'Rapports d\'erreurs' })}</h2>
+			<p>{_({
+				en: 'When something goes wrong on the website, an error report may be collected with GlitchTip. It describes the error and its context, such as the page, the browser and the operating system, and is only used to find and fix bugs.',
+				fr: 'Lorsqu\'un problème survient sur le site, un rapport d\'erreur peut être collecté avec GlitchTip. Il décrit l\'erreur et son contexte, comme la page, le navigateur et le système d\'exploitation, et sert uniquement à identifier et corriger les bugs.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Storage on your device', fr: 'Stockage sur votre appareil' })}</h2>
+			<p>{_({
+				en: 'If you switch between the light and dark themes, your choice is saved in the local storage of your browser. It is only used to display the website, and you can delete it at any time by clearing the site data.',
+				fr: 'Si vous basculez entre les thèmes clair et sombre, votre choix est enregistré dans le stockage local de votre navigateur. Il sert uniquement à l\'affichage du site, et vous pouvez le supprimer à tout moment en effaçant les données du site.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Hosting and external links', fr: 'Hébergement et liens externes' })}</h2>
+			<p set:html={_({
+				en: 'The website is hosted on GitHub Pages. GitHub may log technical data such as your IP address for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.',
+				fr: 'Le site est hébergé sur GitHub Pages. GitHub peut journaliser des données techniques, comme votre adresse IP, à des fins de sécurité, comme décrit dans la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.',
+			})} />
+			<p>{_({
+				en: 'Links to other websites are subject to their own privacy policies.',
+				fr: 'Les sites vers lesquels pointent les liens ont leurs propres politiques de confidentialité.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Contact', fr: 'Contact' })}</h2>
+			<p set:html={_({
+				en: `For any question about this policy or your data, please use the contact details on the <a href="${_url('/about')}">About page</a>.`,
+				fr: `Pour toute question sur cette politique ou vos données, utilisez les coordonnées indiquées sur la <a href="${_url('/about')}">page À propos</a>.`,
+			})} />
+		</section>
+	</div>
+
+</Default>

@@ -14,6 +14,8 @@ const locale = {
 	'Legal': 'Mentions légales',
 	'Owner & Webmaster': 'Propriétaire & Webmaster',
 	'Hosting provider': 'Hébergeur',
+	// Privacy
+	'Privacy policy': 'Politique de confidentialité',
 } as const
 
 export default locale satisfies

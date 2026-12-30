@@ -1,8 +1,11 @@
 ---
+import { getAbsoluteLocaleUrl } from 'astro:i18n'
+
 import Default from '~/layouts/Default.astro'
 
-import { i18nFactory } from '~/i18n'
+import { i18nFactory, defaultLocale } from '~/i18n'
 const _ = i18nFactory(Astro.currentLocale as any)
+const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
 
 const title = _('Legal')
 ---
@@ -14,8 +17,9 @@ const title = _('Legal')
 
 	<div class="space-y-8">
 		<section>
-			<h2 class="eyebrow mb-2">{_('Owner & Webmaster')}</h2>
+			<h2 class="eyebrow mb-2">{_('Responsible person')}</h2>
 			<p><b>Mathieu Guérin</b> (Matiboux)</p>
+			<p class="text-muted">{_('Owner, webmaster, data controller')}</p>
 			<p><a href="https://matiboux.me/">matiboux.me</a></p>
 		</section>
 
@@ -25,8 +29,11 @@ const title = _('Legal')
 			<p class="text-muted">88 Colin P Kelly Jr St, San Francisco, CA 94107, United States</p>
 			<p><a href="https://pages.github.com/">pages.github.com</a></p>
 		</section>
-	</div>
 
-	<!-- <p>By using this website, you allow us to create and use cookies for analytics purposes.</p> -->
+		<section>
+			<h2 class="eyebrow mb-2">{_('Personal data')}</h2>
+			<p><a href={_url('/privacy')}>{_('Privacy policy')}</a></p>
+		</section>
+	</div>
 
 </Default>

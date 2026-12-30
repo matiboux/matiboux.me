@@ -12,8 +12,13 @@ const locale = {
 	'Made with love by': 'Fait avec amour par',
 	// Legal
 	'Legal': 'Mentions légales',
-	'Owner & Webmaster': 'Propriétaire & Webmaster',
+	'Responsible person': 'Responsable légal',
+	'Owner, webmaster, data controller': 'Propriétaire, webmaster, responsable du traitement',
 	'Hosting provider': 'Hébergeur',
+	// Privacy
+	'Privacy policy': 'Politique de confidentialité',
+	'Personal data': 'Données personnelles',
+	'Data controller': 'Responsable du traitement',
 } as const
 
 export default locale satisfies

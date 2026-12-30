@@ -10,8 +10,13 @@ export const localeKeys = [
 	'Made with love by',
 	// Legal
 	'Legal',
-	'Owner & Webmaster',
+	'Responsible person',
+	'Owner, webmaster, data controller',
 	'Hosting provider',
+	// Privacy
+	'Privacy policy',
+	'Personal data',
+	'Data controller',
 ] as const satisfies DefaultLocale
 
 export type DefaultLocaleConst = typeof localeKeys

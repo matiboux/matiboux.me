@@ -14,12 +14,18 @@ const posts = Object.values(postModules)
 
 <Default
 	title={title}
-	containerClass='mw-lg'
+	containerClass='max-w-3xl'
 >
 
-	{posts.map(post => (
-		<h3><a href={_url(post.url)}>{post.frontmatter.title}</a></h3>
-		<p>Posted in {(new Date(post.frontmatter.date)).toLocaleDateString(Astro.currentLocale, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-	))}
+	<ul class="space-y-4">
+		{posts.map(post => (
+			<li>
+				<a href={_url(post.url)} class="card block">
+					<h2>{post.frontmatter.title}</h2>
+					<p class="mt-1 text-sm text-muted">Posted in {(new Date(post.frontmatter.date)).toLocaleDateString(Astro.currentLocale, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+				</a>
+			</li>
+		))}
+	</ul>
 
 </Default>

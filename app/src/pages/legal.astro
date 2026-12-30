@@ -9,19 +9,23 @@ const title = _('Legal')
 
 <Default
 	title={title}
-	containerClass='mw-md'
+	containerClass='max-w-3xl'
 >
 
-	<p>
-		<u>{_('Owner & Webmaster')}:</u> <b>Mathieu Guérin</b> (Matiboux) <br />
-		<a href="https://matiboux.me/">matiboux.me</a>
-	</p>
+	<div class="space-y-8">
+		<section>
+			<h2 class="eyebrow mb-2">{_('Owner & Webmaster')}</h2>
+			<p><b>Mathieu Guérin</b> (Matiboux)</p>
+			<p><a href="https://matiboux.me/">matiboux.me</a></p>
+		</section>
 
-	<p>
-		<u>{_('Hosting provider')}:</u> <b>Github Pages</b> <br />
-		88 Colin P Kelly Jr St, San Francisco, CA 94107, United States <br />
-		<a href="https://pages.github.com/">pages.github.com</a>
-	</p>
+		<section>
+			<h2 class="eyebrow mb-2">{_('Hosting provider')}</h2>
+			<p><b>Github Pages</b></p>
+			<p class="text-muted">88 Colin P Kelly Jr St, San Francisco, CA 94107, United States</p>
+			<p><a href="https://pages.github.com/">pages.github.com</a></p>
+		</section>
+	</div>
 
 	<!-- <p>By using this website, you allow us to create and use cookies for analytics purposes.</p> -->
 

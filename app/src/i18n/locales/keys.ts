@@ -11,7 +11,7 @@ export const localeKeys = [
 	// Legal
 	'Legal',
 	'Responsible person',
-	'Owner, webmaster, data controller and DPO',
+	'Owner, webmaster, data controller',
 	'Hosting provider',
 	// Privacy
 	'Privacy policy',

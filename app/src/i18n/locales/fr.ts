@@ -13,7 +13,7 @@ const locale = {
 	// Legal
 	'Legal': 'Mentions légales',
 	'Responsible person': 'Responsable légal',
-	'Owner, webmaster, data controller and DPO': 'Propriétaire, webmaster, responsable du traitement et DPO',
+	'Owner, webmaster, data controller': 'Propriétaire, webmaster, responsable du traitement',
 	'Hosting provider': 'Hébergeur',
 	// Privacy
 	'Privacy policy': 'Politique de confidentialité',

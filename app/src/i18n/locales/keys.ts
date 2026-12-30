@@ -8,7 +8,6 @@ export const localeKeys = [
 	// Footer
 	'Open-source repository',
 	'Powered by',
-	'Change language:',
 	'Made with love by',
 	// Legal
 	'Legal',

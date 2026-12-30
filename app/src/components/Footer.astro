@@ -1,52 +1,30 @@
 ---
-import LocalePicker from '~/components/LocalePicker.astro'
+import { getAbsoluteLocaleUrl } from 'astro:i18n'
 
-import { i18nFactory } from '~/i18n'
+import { i18nFactory, defaultLocale } from '~/i18n'
+import { githubRepositoryUrl } from '~/site'
 const _ = i18nFactory(Astro.currentLocale as any)
+const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
 
-const githubRepositoryUrl = process.env.GITHUB_REPOSITORY_URL || null as string | null
 const githubSha = process.env.GITHUB_SHA || null as string | null
 const build = githubSha ? githubSha.slice(0, 7) : 'dev'
 ---
 
-<footer id="footer">
-	<div>
-		<ul>
+<footer id="footer" class="border-t border-line px-4 py-8 text-sm text-muted sm:px-6 print:hidden">
+	<div class="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+		<ul class="space-y-1">
 			<li>
-				<i class="fab fa-github fa-fw"></i> <a href={githubRepositoryUrl ?? '#'}>{_('Open-source repository')}</a>{' '}
-				<small>(v. {build})</small>
+				<i class="fab fa-github fa-fw"></i> <a href={githubRepositoryUrl}>{_('Open-source repository')}</a>{' '}
+				<small class="opacity-70">(v. {build})</small>
 			</li>
 			<li><i class="fas fa-fire-alt fa-fw"></i> {_('Powered by')} <b>Astro</b> {_('and')} <b>GitHub Pages</b></li>
 		</ul>
-	</div>
-	<div>
-		<ul>
+		<ul class="space-y-2 md:text-right">
 			<!-- <li>We use cookies for analytics purposes.</li> -->
-			<li>{_('Made with love by')} <a href="https://matiboux.me/">Matiboux</a>. <i class="fas fa-heart fa-fw" style="color: #c04040"></i></li>
-			<li>{_('Change language:')} <LocalePicker /></li>
+			<li>
+				{_('Made with love by')} <a href="https://matiboux.me/">Matiboux</a>. <i class="fas fa-heart fa-fw text-[#c04040]"></i>
+			</li>
+			<li><a href={_url('/legal')}>{_('Legal')}</a></li>
 		</ul>
 	</div>
 </footer>
-
-<style>
-#footer {
-	display: flex;
-	margin: 2em 0 -2em;
-	padding: .5em 1.5em;
-	flex-wrap: wrap;
-	justify-content: center;
-	align-items: center;
-	border-top: 2px solid #808080;
-}
-
-#footer > * { width: 100%; margin: .5em; text-align: center }
-#footer ul { margin: 0; padding: 0; list-style: none }
-#footer ul > li small { color: #808080; font-size: 70% }
-#footer ul > li .fab, #footer ul > li .fas { margin-right: 5px }
-
-@media (min-width: 768px) {
-	#footer { justify-content: space-between }
-	#footer > * { width: auto }
-	#footer > *:first-child { text-align: left }
-	#footer > *:last-child { text-align: right } }
-</style>

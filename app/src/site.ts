@@ -28,7 +28,7 @@ export const site: Site = {
 	description: 'My personal website, about me and my projects!',
 	version: GITHUB_SHA || VERSION_TAG || 'dev',
 	author: 'Matiboux',
-	themeColor: '#202020',
+	themeColor: { light: '#f4f4f4', dark: '#202020' }, // Page backgrounds
 	viewportScale: 1,
 	socialTitle: true,
 	socialDescription: true,

@@ -32,6 +32,11 @@ const label = _({ en: 'Toggle light and dark theme', fr: 'Basculer entre thème 
 				const next = current === 'dark' ? 'light' : 'dark'
 				root.dataset['theme'] = next
 
+				for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[data-theme-color]'))
+				{
+					meta.media = meta.dataset['themeColor'] === next ? 'all' : 'not all'
+				}
+
 				try
 				{
 					localStorage.setItem('theme', next)

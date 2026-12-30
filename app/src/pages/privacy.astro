@@ -1,11 +1,9 @@
 ---
-import { getAbsoluteLocaleUrl } from 'astro:i18n'
-
 import Default from '~/layouts/Default.astro'
+import ContactLinks from '~/components/ContactLinks.astro'
 
-import { i18nFactory, defaultLocale } from '~/i18n'
+import { i18nFactory } from '~/i18n'
 const _ = i18nFactory(Astro.currentLocale as any)
-const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
 
 const title = _('Privacy policy')
 ---
@@ -22,37 +20,41 @@ const title = _('Privacy policy')
 
 		<section class="flow">
 			<h2 class="eyebrow">{_({ en: 'In short', fr: 'En bref' })}</h2>
+			<p><b>{_({
+				en: 'This website sets no cookies.',
+				fr: 'Ce site ne dépose aucun cookie.',
+			})}</b></p>
 			<p>{_({
-				en: 'This website is designed not to collect personally identifiable information. It has no user accounts and no forms, and it sets no cookies.',
-				fr: 'Ce site est conçu pour ne pas collecter de données permettant de vous identifier. Il ne propose ni compte utilisateur ni formulaire, et ne dépose aucun cookie.',
+				en: 'It is designed not to collect anything that identifies you.',
+				fr: 'Il est conçu pour ne rien collecter qui permette de vous identifier.',
 			})}</p>
 		</section>
 
 		<section class="flow">
-			<h2 class="eyebrow">{_({ en: 'Audience measurement', fr: 'Mesure d\'audience' })}</h2>
-			<p>{_({
-				en: 'Anonymous usage statistics are collected with Umami, an analytics tool hosted by the website owner. They include the pages visited, the referring site, the browser, operating system, type of device, screen size, language and country.',
-				fr: 'Des statistiques de fréquentation anonymes sont collectées avec Umami, un outil de mesure d\'audience hébergé par le propriétaire du site. Elles comprennent les pages visitées, le site de provenance, le navigateur, le système d\'exploitation, le type d\'appareil, la taille de l\'écran, la langue et le pays.',
-			})}</p>
-			<p>{_({
-				en: 'Umami uses no cookies and does not track you across other websites. Your IP address is used to process each visit, but it is not stored with the statistics.',
-				fr: 'Umami n\'utilise pas de cookies et ne vous suit pas sur d\'autres sites. Votre adresse IP sert au traitement de chaque visite, mais n\'est pas conservée avec les statistiques.',
-			})}</p>
+			<h2 class="eyebrow">{_({ en: 'Collected information', fr: 'Informations collectées' })}</h2>
+			<ul>
+				<li>
+					<b>{_({ en: 'Anonymous usage statistics', fr: 'Statistiques de fréquentation anonymes' })}</b>{' '}
+					{_({
+						en: '(pages visited, referring site, browser, operating system, type of device, screen size, language and country), to understand how the website is used. They are collected on a private Umami instance that I host myself. Your IP address helps count unique visitors, but it is not stored.',
+						fr: '(pages visitées, site de provenance, navigateur, système d\'exploitation, type d\'appareil, taille de l\'écran, langue et pays), pour comprendre comment le site est utilisé. Elles sont collectées sur une instance privée d\'Umami que j\'héberge moi-même. Votre adresse IP aide à compter les visiteurs uniques, mais n\'est pas conservée.',
+					})}
+				</li>
+				<li>
+					<b>{_({ en: 'Anonymous error reports', fr: 'Rapports d\'erreurs anonymes' })}</b>{' '}
+					{_({
+						en: '(what went wrong, on which page, with which browser and operating system), to find and fix bugs. They may be collected on a private GlitchTip instance that I host myself. They contain no personal information, and your IP address is only kept in a shortened form.',
+						fr: '(la nature du problème, la page, le navigateur et le système d\'exploitation concernés), pour identifier et corriger les bugs. Ils peuvent être collectés sur une instance privée de GlitchTip que j\'héberge moi-même. Ils ne contiennent aucune information personnelle, et votre adresse IP n\'est conservée que sous une forme raccourcie.',
+					})}
+				</li>
+			</ul>
 		</section>
 
 		<section class="flow">
-			<h2 class="eyebrow">{_({ en: 'Error reports', fr: 'Rapports d\'erreurs' })}</h2>
+			<h2 class="eyebrow">{_({ en: 'Preferences', fr: 'Préférences' })}</h2>
 			<p>{_({
-				en: 'When something goes wrong on the website, an error report may be collected with GlitchTip. It describes the error and its context, such as the page, the browser and the operating system, and is only used to find and fix bugs.',
-				fr: 'Lorsqu\'un problème survient sur le site, un rapport d\'erreur peut être collecté avec GlitchTip. Il décrit l\'erreur et son contexte, comme la page, le navigateur et le système d\'exploitation, et sert uniquement à identifier et corriger les bugs.',
-			})}</p>
-		</section>
-
-		<section class="flow">
-			<h2 class="eyebrow">{_({ en: 'Storage on your device', fr: 'Stockage sur votre appareil' })}</h2>
-			<p>{_({
-				en: 'If you switch between the light and dark themes, your choice is saved in the local storage of your browser. It is only used to display the website, and you can delete it at any time by clearing the site data.',
-				fr: 'Si vous basculez entre les thèmes clair et sombre, votre choix est enregistré dans le stockage local de votre navigateur. Il sert uniquement à l\'affichage du site, et vous pouvez le supprimer à tout moment en effaçant les données du site.',
+				en: 'If you choose the light or dark theme, your choice stays on your device, in the local storage of your browser. You can delete it at any time by clearing the site data.',
+				fr: 'Si vous choisissez le thème clair ou sombre, ce choix reste sur votre appareil, dans le stockage local de votre navigateur. Vous pouvez le supprimer à tout moment en effaçant les données du site.',
 			})}</p>
 		</section>
 
@@ -68,12 +70,13 @@ const title = _('Privacy policy')
 			})}</p>
 		</section>
 
-		<section class="flow">
+		<section class="space-y-3">
 			<h2 class="eyebrow">{_({ en: 'Contact', fr: 'Contact' })}</h2>
-			<p set:html={_({
-				en: `For any question about this policy or your data, please use the contact details on the <a href="${_url('/about')}">About page</a>.`,
-				fr: `Pour toute question sur cette politique ou vos données, utilisez les coordonnées indiquées sur la <a href="${_url('/about')}">page À propos</a>.`,
-			})} />
+			<p>{_({
+				en: 'For any question about this policy or your data, you can reach me here:',
+				fr: 'Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
+			})}</p>
+			<ContactLinks />
 		</section>
 	</div>
 

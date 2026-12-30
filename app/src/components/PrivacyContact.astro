@@ -40,9 +40,14 @@ const { isProject } = Astro.props
 
 <section class="space-y-3">
 	<h2 class="eyebrow">{_({ en: 'Data removal and contact', fr: 'Suppression des données et contact' })}</h2>
-	<p>{_({
-		en: 'You can ask me to access, correct or delete your identifiable data, if I store any. For any question about this policy or your data, you can reach me here:',
-		fr: 'Vous pouvez me demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si j\'en conserve. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
-	})}</p>
+	<p>{isProject
+		? _({
+			en: 'You can ask us to access, correct or delete your identifiable data, if we store any. For any question about this policy or your data, you can reach us here:',
+			fr: 'Vous pouvez nous demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si nous en conservons. Pour toute question sur cette politique ou vos données, vous pouvez nous contacter ici :',
+		})
+		: _({
+			en: 'You can ask me to access, correct or delete your identifiable data, if I store any. For any question about this policy or your data, you can reach me here:',
+			fr: 'Vous pouvez me demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si j\'en conserve. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
+		})}</p>
 	<ContactLinks />
 </section>

@@ -17,8 +17,8 @@ const locale = {
 	'Hosting provider': 'Hébergeur',
 	// Privacy
 	'Privacy policy': 'Politique de confidentialité',
-	'Privacy policy for my projects': 'Politique de confidentialité de mes projets',
-	'Privacy policy for my projects with ads': 'Politique de confidentialité de mes projets avec publicité',
+	'Privacy policy for our projects': 'Politique de confidentialité de nos projets',
+	'Privacy policy for our projects with ads': 'Politique de confidentialité de nos projets avec publicité',
 	'Personal data': 'Données personnelles',
 	'Data controller': 'Responsable du traitement',
 } as const

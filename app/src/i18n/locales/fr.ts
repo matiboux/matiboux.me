@@ -16,6 +16,7 @@ const locale = {
 	'Hosting provider': 'Hébergeur',
 	// Privacy
 	'Privacy policy': 'Politique de confidentialité',
+	'Personal data': 'Données personnelles',
 } as const
 
 export default locale satisfies

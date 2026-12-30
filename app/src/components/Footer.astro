@@ -24,7 +24,10 @@ const build = githubSha ? githubSha.slice(0, 7) : 'dev'
 			<li>
 				{_('Made with love by')} <a href="https://matiboux.me/">Matiboux</a>. <i class="fas fa-heart fa-fw text-[#c04040]"></i>
 			</li>
-			<li><a href={_url('/legal')}>{_('Legal')}</a></li>
+			<li>
+				<a href={_url('/legal')}>{_('Legal')}</a>{' · '}
+				<a href={_url('/privacy')}>{_('Privacy policy')}</a>
+			</li>
 		</ul>
 	</div>
 </footer>

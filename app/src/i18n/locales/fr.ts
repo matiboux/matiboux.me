@@ -18,6 +18,7 @@ const locale = {
 	// Privacy
 	'Privacy policy': 'Politique de confidentialité',
 	'Personal data': 'Données personnelles',
+	'Data controller': 'Responsable du traitement',
 } as const
 
 export default locale satisfies

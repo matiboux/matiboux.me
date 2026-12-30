@@ -16,6 +16,7 @@ export const localeKeys = [
 	// Privacy
 	'Privacy policy',
 	'Personal data',
+	'Data controller',
 ] as const satisfies DefaultLocale
 
 export type DefaultLocaleConst = typeof localeKeys

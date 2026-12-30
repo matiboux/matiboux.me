@@ -1,0 +1,30 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n'
+
+import ContactLinks from '~/components/ContactLinks.astro'
+
+import { i18nFactory, defaultLocale } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
+---
+
+<section class="flow">
+	<h2 class="eyebrow">{_('Data controller')}</h2>
+	<p set:html={_({
+		en: `<b>Mathieu Guérin</b> (Matiboux) is responsible for this website and its data. See the <a href="${_url('/legal')}">legal page</a>.`,
+		fr: `<b>Mathieu Guérin</b> (Matiboux) est responsable de ce site et de ses données. Voir les <a href="${_url('/legal')}">mentions légales</a>.`,
+	})} />
+	<p set:html={_({
+		en: 'This website operates from France under the General Data Protection Regulation (GDPR). You can contact the French data protection authority, the <a href="https://www.cnil.fr/en">CNIL</a>, for information or to lodge a complaint.',
+		fr: 'Ce site est exploité depuis la France et respecte le Règlement général sur la protection des données (RGPD). Vous pouvez contacter l\'autorité française de protection des données, la <a href="https://www.cnil.fr/">CNIL</a>, pour vous informer ou déposer une réclamation.',
+	})} />
+</section>
+
+<section class="space-y-3">
+	<h2 class="eyebrow">{_({ en: 'Data removal and contact', fr: 'Suppression des données et contact' })}</h2>
+	<p>{_({
+		en: 'As no identifiable data is stored, there is no data to remove. For any question about this policy or your data, you can reach me here:',
+		fr: 'Aucune donnée permettant de vous identifier n\'étant conservée, il n\'y a aucune donnée à supprimer. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
+	})}</p>
+	<ContactLinks />
+</section>

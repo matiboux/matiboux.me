@@ -9,7 +9,7 @@ const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defa
 
 export interface Props
 {
-	// Whether visitors may have an account, with data to remove
+	// Whether identifiable data may be held, such as for an account
 	hasAccounts?: boolean
 }
 ---
@@ -30,8 +30,8 @@ export interface Props
 	<h2 class="eyebrow">{_({ en: 'Data removal and contact', fr: 'Suppression des données et contact' })}</h2>
 	<p>{Astro.props.hasAccounts
 		? _({
-			en: 'If you have an account, you can ask me to access, correct or delete its data. Otherwise, as no identifiable data is stored, there is no data to remove. For any question about this policy or your data, you can reach me here:',
-			fr: 'Si vous avez un compte, vous pouvez me demander d\'accéder à ses données, de les corriger ou de les supprimer. Sinon, aucune donnée permettant de vous identifier n\'étant conservée, il n\'y a aucune donnée à supprimer. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
+			en: 'You can ask me to access, correct or delete your identifiable data, if I hold any. For any question about this policy or your data, you can reach me here:',
+			fr: 'Vous pouvez me demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si j\'en détiens. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
 		})
 		: _({
 			en: 'As no identifiable data is stored, there is no data to remove. For any question about this policy or your data, you can reach me here:',

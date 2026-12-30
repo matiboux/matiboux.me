@@ -6,25 +6,48 @@ import ContactLinks from '~/components/ContactLinks.astro'
 import { i18nFactory, defaultLocale } from '~/i18n'
 const _ = i18nFactory(Astro.currentLocale as any)
 const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
+
+export interface Props
+{
+	// Whether the policy is about a project rather than this website
+	isProject?: boolean
+}
+
+const { isProject } = Astro.props
 ---
 
 <section class="flow">
 	<h2 class="eyebrow">{_('Data controller')}</h2>
-	<p set:html={_({
-		en: `<b>Mathieu Guérin</b> (Matiboux) is responsible for this website and its data. See the <a href="${_url('/legal')}">legal page</a>.`,
-		fr: `<b>Mathieu Guérin</b> (Matiboux) est responsable de ce site et de ses données. Voir les <a href="${_url('/legal')}">mentions légales</a>.`,
-	})} />
-	<p set:html={_({
-		en: 'This website operates from France under the General Data Protection Regulation (GDPR). You can contact the French data protection authority, the <a href="https://www.cnil.fr/en">CNIL</a>, for information or to lodge a complaint.',
-		fr: 'Ce site est exploité depuis la France et respecte le Règlement général sur la protection des données (RGPD). Vous pouvez contacter l\'autorité française de protection des données, la <a href="https://www.cnil.fr/">CNIL</a>, pour vous informer ou déposer une réclamation.',
-	})} />
+	<p set:html={isProject
+		? _({
+			en: `<b>Mathieu Guérin</b> (Matiboux) is responsible for this project and its data. See the <a href="${_url('/legal')}">legal page</a>.`,
+			fr: `<b>Mathieu Guérin</b> (Matiboux) est responsable de ce projet et de ses données. Voir les <a href="${_url('/legal')}">mentions légales</a>.`,
+		})
+		: _({
+			en: `<b>Mathieu Guérin</b> (Matiboux) is responsible for this website and its data. See the <a href="${_url('/legal')}">legal page</a>.`,
+			fr: `<b>Mathieu Guérin</b> (Matiboux) est responsable de ce site et de ses données. Voir les <a href="${_url('/legal')}">mentions légales</a>.`,
+		})} />
+	<p set:html={isProject
+		? _({
+			en: 'This project operates from France under the General Data Protection Regulation (GDPR). You can contact the French data protection authority, the <a href="https://www.cnil.fr/en">CNIL</a>, for information or to lodge a complaint.',
+			fr: 'Ce projet est exploité depuis la France et respecte le Règlement général sur la protection des données (RGPD). Vous pouvez contacter l\'autorité française de protection des données, la <a href="https://www.cnil.fr/">CNIL</a>, pour vous informer ou déposer une réclamation.',
+		})
+		: _({
+			en: 'This website operates from France under the General Data Protection Regulation (GDPR). You can contact the French data protection authority, the <a href="https://www.cnil.fr/en">CNIL</a>, for information or to lodge a complaint.',
+			fr: 'Ce site est exploité depuis la France et respecte le Règlement général sur la protection des données (RGPD). Vous pouvez contacter l\'autorité française de protection des données, la <a href="https://www.cnil.fr/">CNIL</a>, pour vous informer ou déposer une réclamation.',
+		})} />
 </section>
 
 <section class="space-y-3">
 	<h2 class="eyebrow">{_({ en: 'Data removal and contact', fr: 'Suppression des données et contact' })}</h2>
-	<p>{_({
-		en: 'You can ask me to access, correct or delete your identifiable data, if I store any. For any question about this policy or your data, you can reach me here:',
-		fr: 'Vous pouvez me demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si j\'en conserve. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
-	})}</p>
+	<p>{isProject
+		? _({
+			en: 'You can ask us to access, correct or delete your identifiable data, if we store any. For any question about this policy or your data, you can reach us here:',
+			fr: 'Vous pouvez nous demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si nous en conservons. Pour toute question sur cette politique ou vos données, vous pouvez nous contacter ici :',
+		})
+		: _({
+			en: 'You can ask me to access, correct or delete your identifiable data, if I store any. For any question about this policy or your data, you can reach me here:',
+			fr: 'Vous pouvez me demander d\'accéder aux données permettant de vous identifier, de les corriger ou de les supprimer, si j\'en conserve. Pour toute question sur cette politique ou vos données, vous pouvez me contacter ici :',
+		})}</p>
 	<ContactLinks />
 </section>

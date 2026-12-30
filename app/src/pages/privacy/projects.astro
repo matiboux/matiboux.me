@@ -1,0 +1,18 @@
+---
+import Default from '~/layouts/Default.astro'
+import ProjectsPrivacy from '~/components/ProjectsPrivacy.astro'
+
+import { i18nFactory } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+
+const title = _('Privacy policy for our projects')
+---
+
+<Default
+	title={title}
+	containerClass='max-w-3xl'
+>
+
+	<ProjectsPrivacy />
+
+</Default>

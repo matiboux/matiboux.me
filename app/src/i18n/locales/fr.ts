@@ -12,7 +12,8 @@ const locale = {
 	'Made with love by': 'Fait avec amour par',
 	// Legal
 	'Legal': 'Mentions légales',
-	'Owner & Webmaster': 'Propriétaire & Webmaster',
+	'Legally responsible': 'Responsable légal',
+	'Owner, webmaster, data controller and DPO': 'Propriétaire, webmaster, responsable du traitement et DPO',
 	'Hosting provider': 'Hébergeur',
 	// Privacy
 	'Privacy policy': 'Politique de confidentialité',

@@ -1,7 +1,7 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n'
 
-import DefaultBase from '~/layouts/DefaultBase.astro'
+import Default from '~/layouts/Default.astro'
 
 import { i18nFactory, defaultLocale } from '~/i18n'
 const _ = i18nFactory(Astro.currentLocale as any)
@@ -14,20 +14,19 @@ const title = _({
 })
 ---
 
-<DefaultBase
+<Default
 	title={title}
-	bodyClass='page-error'
+	isHome={true}
 >
 
-	<main id="main">
-		<div class="container mw-md">
-			<a href={_url('/')} class="btn btn-dark btn-sm mb-2">&lsaquo; {_('Back to home page')}</a>
-			<h1>{title}</h1>
-			<p set:html={_({
-				en: 'We did not find that page you were looking for.',
-				fr: 'Nous n\'avons pas trouvé la page que vous cherchiez.'
-			})} />
-		</div>
-	</main>
+	<div class="mx-auto max-w-md py-10 text-center">
+		<p class="text-7xl font-bold text-muted" aria-hidden="true">404</p>
+		<h1 class="mt-4 text-3xl!">{title}</h1>
+		<p class="mt-3 mb-8 text-muted" set:html={_({
+			en: 'We did not find that page you were looking for.',
+			fr: 'Nous n\'avons pas trouvé la page que vous cherchiez.'
+		})} />
+		<a href={_url('/')} class="btn">&lsaquo; {_('Back to home page')}</a>
+	</div>
 
-</DefaultBase>
+</Default>

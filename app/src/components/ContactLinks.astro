@@ -1,0 +1,26 @@
+---
+import { load } from 'js-yaml'
+
+import aboutYml from '~/data/about.yml?raw'
+const about = load(aboutYml) as any
+---
+
+<ul class="flex flex-wrap gap-3">
+	<li>
+		<a href={about.social.proemail.href} class="btn"><i class={`${about.social.proemail.icon} fa-fw`}></i> Professional Email</a>
+	</li>
+	<li>
+		<a href={about.social.email.href} class="btn"><i class={`${about.social.email.icon} fa-fw`}></i> Personal Email</a>
+	</li>
+</ul>
+<ul class="mt-3 flex flex-wrap gap-3">
+	<li>
+		<a href={about.social.telegram.href} class="btn"><i class={`${about.social.telegram.icon} fa-fw`}></i> Telegram</a>
+	</li>
+	<li>
+		<a href={about.social.discord.href} class="btn"><i class={`${about.social.discord.icon} fa-fw`}></i> Discord ({about.social.discord.handle})</a>
+	</li>
+	<li>
+		<a href={about.social.linkedin.href} class="btn"><i class={`${about.social.linkedin.icon} fa-fw`}></i> LinkedIn</a>
+	</li>
+</ul>

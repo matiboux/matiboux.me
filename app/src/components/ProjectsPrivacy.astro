@@ -20,8 +20,8 @@ export interface Props
 		<h2 class="eyebrow">{_({ en: 'In short', fr: 'En bref' })}</h2>
 		<p>{Astro.props.hasAds
 			? _({
-				en: 'This policy applies to my projects that show ads and link to it. Advertising aside, they never use tracking cookies, and never use personally identifiable information for analytics or tracking. Some may offer an account or use essential cookies to work.',
-				fr: 'Cette politique s\'applique à mes projets qui affichent des publicités et y renvoient. Hors publicité, ils n\'utilisent jamais de cookies de suivi, ni de données permettant de vous identifier à des fins de statistiques ou de suivi. Certains peuvent proposer un compte ou utiliser des cookies essentiels à leur fonctionnement.',
+				en: 'This policy applies to my projects with ads that link to it. Ads may use cookies, including to track you, with your consent where the law requires it. My own analytics use no tracking cookies and no personally identifiable information. Some projects may offer an account or use essential cookies to work.',
+				fr: 'Cette politique s\'applique à mes projets avec publicité qui y renvoient. Les publicités peuvent utiliser des cookies, y compris pour vous suivre, avec votre consentement lorsque la loi l\'exige. Mes propres statistiques n\'utilisent ni cookies de suivi ni données permettant de vous identifier. Certains projets peuvent proposer un compte ou utiliser des cookies essentiels à leur fonctionnement.',
 			})
 			: _({
 				en: 'This policy applies to my projects that link to it. They never use tracking cookies, and never use personally identifiable information for analytics or tracking. Some may offer an account or use essential cookies to work.',

@@ -4,14 +4,9 @@ import type { Props as BaseProps } from '~/layouts/Layout.astro'
 
 import '@fontsource-variable/inter'
 import '@fortawesome/fontawesome-free/css/all.min.css'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import bootstrapJs from 'bootstrap/dist/js/bootstrap.bundle.min.js?url'
 import favicon from '~/assets/favicon.png'
 
-export interface Props extends BaseProps
-{
-	noScripts?: boolean
-}
+export interface Props extends BaseProps {}
 ---
 
 <Layout
@@ -22,65 +17,3 @@ export interface Props extends BaseProps
 	<slot />
 
 </Layout>
-
-<style>
-:global(html) {
-	display: flex;
-	height: 100%;
-	justify-content: center;
-	box-sizing: border-box;
-}
-
-:global(body) {
-	display: flex;
-	background: #202020;
-	width: 100%;
-	min-height: 100%;
-	padding: 2em 1em;
-	flex-direction: column;
-	color: #f0f0f0;
-}
-@media print { :global(body) { color: #000 } }
-:global(body.page-error) { background: #903030 }
-
-/* Keep the site's typography and links over the Bootstrap defaults */
-:global(:root) {
-	--bs-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--bs-link-color-rgb: 80, 160, 240;
-	--bs-link-hover-color-rgb: 64, 128, 192;
-}
-:global(a:not(:hover)) { text-decoration: none }
-
-/* Bootstrap 5 indents lists and scales headings down on small screens */
-:global(ul), :global(ol) { padding-left: 0 }
-:global(h1) { font-size: 2.5rem }
-:global(h2) { font-size: 2rem }
-:global(h3) { font-size: 1.75rem }
-:global(h4) { font-size: 1.5rem }
-
-:global(hr) { border-color: rgba(255, 255, 255, .1); opacity: 1 }
-
-@media (min-width: 1400px) { :global(.container) { max-width: 1140px } }
-
-@media (min-width: 576px) { :global(.mw-sm) { max-width: 540px } }
-@media (min-width: 768px) { :global(.mw-md) { max-width: 720px } }
-@media (min-width: 992px) { :global(.mw-lg) { max-width: 960px } }
-@media (min-width: 1200px) { :global(.mw-xl) { max-width: 1140px } }
-
-
-/** Main wrapper */
-
-:global(#main) {
-	display: block;
-	width: 100%;
-	margin: auto;
-}
-</style>
-
-{Astro.props.noScripts !== true && (
-	<script src={bootstrapJs}></script>
-	// <script>
-	// 	$('[data-toggle="popover"]').popover()
-	// 	$('[data-toggle="tooltip"]').tooltip()
-	// </script>
-)}

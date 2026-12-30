@@ -18,11 +18,31 @@ export interface Props
 
 	<section class="flow">
 		<h2 class="eyebrow">{_({ en: 'In short', fr: 'En bref' })}</h2>
-		<p>{_({
-			en: 'This policy applies to my projects that link to it. They never use tracking cookies, and never use personally identifiable information for analytics or tracking. Some may offer an account or use essential cookies to work.',
-			fr: 'Cette politique s\'applique à mes projets qui y renvoient. Ils n\'utilisent jamais de cookies de suivi, ni de données permettant de vous identifier à des fins de statistiques ou de suivi. Certains peuvent proposer un compte ou utiliser des cookies essentiels à leur fonctionnement.',
-		})}</p>
+		<p>{Astro.props.hasAds
+			? _({
+				en: 'This policy applies to my projects that show ads and link to it. Advertising aside, they never use tracking cookies, and never use personally identifiable information for analytics or tracking. Some may offer an account or use essential cookies to work.',
+				fr: 'Cette politique s\'applique à mes projets qui affichent des publicités et y renvoient. Hors publicité, ils n\'utilisent jamais de cookies de suivi, ni de données permettant de vous identifier à des fins de statistiques ou de suivi. Certains peuvent proposer un compte ou utiliser des cookies essentiels à leur fonctionnement.',
+			})
+			: _({
+				en: 'This policy applies to my projects that link to it. They never use tracking cookies, and never use personally identifiable information for analytics or tracking. Some may offer an account or use essential cookies to work.',
+				fr: 'Cette politique s\'applique à mes projets qui y renvoient. Ils n\'utilisent jamais de cookies de suivi, ni de données permettant de vous identifier à des fins de statistiques ou de suivi. Certains peuvent proposer un compte ou utiliser des cookies essentiels à leur fonctionnement.',
+			})
+		}</p>
 	</section>
+
+	{Astro.props.hasAds &&
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Advertising', fr: 'Publicité' })}</h2>
+			<p>{_({
+				en: 'Ads are provided by third parties, such as Google AdSense. They receive data such as your IP address, your browser and the page you are on, and may use cookies or similar storage to show ads, limit how often you see them, measure them and prevent fraud. You are asked for your consent where the law requires it, and you can withdraw it at any time.',
+				fr: 'Les publicités sont fournies par des tiers, comme Google AdSense. Ils reçoivent des données telles que votre adresse IP, votre navigateur et la page consultée, et peuvent utiliser des cookies ou un stockage similaire pour afficher les publicités, limiter leur répétition, mesurer leur diffusion et prévenir la fraude. Votre consentement est demandé lorsque la loi l\'exige, et vous pouvez le retirer à tout moment.',
+			})}</p>
+			<p set:html={_({
+				en: 'See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>, and manage your ad preferences in <a href="https://myadcenter.google.com/">Google My Ad Center</a>.',
+				fr: 'Découvrez <a href="https://policies.google.com/technologies/partner-sites?hl=fr">comment Google utilise les informations des sites qui font appel à ses services</a>, et gérez vos préférences publicitaires dans <a href="https://myadcenter.google.com/?hl=fr">Mon centre d\'annonces</a>.',
+			})} />
+		</section>
+	}
 
 	<section class="flow">
 		<h2 class="eyebrow">{_({ en: 'Your content', fr: 'Vos contenus' })}</h2>
@@ -77,6 +97,9 @@ export interface Props
 			en: 'Hosts may log technical data such as your IP address for security purposes. For GitHub, this is described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.',
 			fr: 'Les hébergeurs peuvent journaliser des données techniques, comme votre adresse IP, à des fins de sécurité. Pour GitHub, cela est décrit dans la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.',
 		})} />
+		{Astro.props.hasAds &&
+			<p>{_({ en: 'Advertising is covered separately above.', fr: 'La publicité est traitée à part, ci-dessus.' })}</p>
+		}
 		<p>{_({
 			en: 'A project may request data from third-party services, either from your browser or from its server, including to sign you in. These requests do not share information that identifies you, beyond what signing in requires. As with any web request, a service contacted by your browser receives your IP address.',
 			fr: 'Un projet peut demander des données à des services tiers, depuis votre navigateur ou depuis son serveur, y compris pour vous connecter. Ces requêtes ne transmettent aucune information permettant de vous identifier, au-delà de ce que la connexion exige. Comme pour toute requête web, un service contacté par votre navigateur reçoit votre adresse IP.',

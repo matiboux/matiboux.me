@@ -16,6 +16,7 @@ export const localeKeys = [
 	// Privacy
 	'Privacy policy',
 	'Privacy policy for my projects',
+	'Privacy policy for my projects with ads',
 	'Personal data',
 	'Data controller',
 ] as const satisfies DefaultLocale

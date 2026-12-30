@@ -79,10 +79,10 @@ const title = _('Privacy policy for my projects')
 				en: 'Hosts may log technical data such as your IP address for security purposes. For GitHub, this is described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.',
 				fr: 'Les hébergeurs peuvent journaliser des données techniques, comme votre adresse IP, à des fins de sécurité. Pour GitHub, cela est décrit dans la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.',
 			})} />
-			<p set:html={_({
-				en: 'Some projects download files from other services, such as AI models from Hugging Face. These services receive your IP address, under their own privacy policies (see the <a href="https://huggingface.co/privacy">Hugging Face Privacy Policy</a>).',
-				fr: 'Certains projets téléchargent des fichiers depuis d\'autres services, comme des modèles d\'IA depuis Hugging Face. Ces services reçoivent votre adresse IP, selon leurs propres politiques de confidentialité (voir la <a href="https://huggingface.co/privacy">politique de confidentialité de Hugging Face</a>).',
-			})} />
+			<p>{_({
+				en: 'A project may request data from third-party services, either from your browser or from its server, including to sign you in. These requests do not share information that identifies you, beyond what signing in requires. As with any web request, a service contacted by your browser receives your IP address.',
+				fr: 'Un projet peut demander des données à des services tiers, depuis votre navigateur ou depuis son serveur, y compris pour vous connecter. Ces requêtes ne transmettent aucune information permettant de vous identifier, au-delà de ce que la connexion exige. Comme pour toute requête web, un service contacté par votre navigateur reçoit votre adresse IP.',
+			})}</p>
 		</section>
 
 		<PrivacyContact hasAccounts />

@@ -1,0 +1,80 @@
+---
+import Default from '~/layouts/Default.astro'
+import PrivacyContact from '~/components/PrivacyContact.astro'
+
+import { i18nFactory } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+
+const title = _('Privacy policy for my projects')
+---
+
+<Default
+	title={title}
+	containerClass='max-w-3xl'
+>
+
+	<div class="space-y-8">
+		<p class="text-muted">
+			{_({ en: 'Last updated: December 30, 2026', fr: 'Dernière mise à jour : 30 décembre 2026' })}
+		</p>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'In short', fr: 'En bref' })}</h2>
+			<p>{_({
+				en: 'This policy applies to my projects that link to it. They set no cookies and are designed not to collect anything that identifies you.',
+				fr: 'Cette politique s\'applique à mes projets qui y renvoient. Ils ne déposent aucun cookie et sont conçus pour ne rien collecter qui permette de vous identifier.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Your content', fr: 'Vos contenus' })}</h2>
+			<p>{_({
+				en: 'Unless a project says otherwise, what you type, open or record in it is processed in your browser and stays on your device.',
+				fr: 'Sauf mention contraire sur un projet, ce que vous y saisissez, ouvrez ou enregistrez est traité dans votre navigateur et reste sur votre appareil.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Collected information', fr: 'Informations collectées' })}</h2>
+			<ul>
+				<li>
+					<b>{_({ en: 'Anonymous usage statistics', fr: 'Statistiques de fréquentation anonymes' })}</b>{' '}
+					{_({
+						en: '(pages visited, referring site, browser, operating system, type of device, screen size, language and country), to understand how the projects are used. They are collected on a private Umami instance that I host myself. Your IP address helps count unique visitors, but it is not stored.',
+						fr: '(pages visitées, site de provenance, navigateur, système d\'exploitation, type d\'appareil, taille de l\'écran, langue et pays), pour comprendre comment les projets sont utilisés. Elles sont collectées sur une instance privée d\'Umami que j\'héberge moi-même. Votre adresse IP aide à compter les visiteurs uniques, mais n\'est pas conservée.',
+					})}
+				</li>
+				<li>
+					<b>{_({ en: 'Anonymous error and performance reports', fr: 'Rapports d\'erreurs et de performances anonymes' })}</b>{' '}
+					{_({
+						en: '(what went wrong or was slow, on which page, with which browser and operating system), to find and fix problems. They may be collected on a private GlitchTip instance that I host myself. They contain no personal information, and your IP address is anonymized by truncation.',
+						fr: '(la nature de l\'erreur ou de la lenteur, la page, le navigateur et le système d\'exploitation concernés), pour identifier et corriger les problèmes. Ils peuvent être collectés sur une instance privée de GlitchTip que j\'héberge moi-même. Ils ne contiennent aucune information personnelle, et votre adresse IP est anonymisée par troncature.',
+					})}
+				</li>
+			</ul>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Local data', fr: 'Données locales' })}</h2>
+			<p>{_({
+				en: 'A project may keep your preferences, and files it needs such as AI models, in the storage of your browser. You can delete them at any time by clearing the site data.',
+				fr: 'Un projet peut conserver vos préférences, ainsi que les fichiers dont il a besoin comme des modèles d\'IA, dans le stockage de votre navigateur. Vous pouvez les supprimer à tout moment en effaçant les données du site.',
+			})}</p>
+		</section>
+
+		<section class="flow">
+			<h2 class="eyebrow">{_({ en: 'Hosting and external services', fr: 'Hébergement et services externes' })}</h2>
+			<p set:html={_({
+				en: 'The projects are hosted on GitHub Pages. GitHub may log technical data such as your IP address for security purposes, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.',
+				fr: 'Les projets sont hébergés sur GitHub Pages. GitHub peut journaliser des données techniques, comme votre adresse IP, à des fins de sécurité, comme décrit dans la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.',
+			})} />
+			<p set:html={_({
+				en: 'Some projects download files from other services, such as AI models from Hugging Face. These services receive your IP address, under their own privacy policies (see the <a href="https://huggingface.co/privacy">Hugging Face Privacy Policy</a>).',
+				fr: 'Certains projets téléchargent des fichiers depuis d\'autres services, comme des modèles d\'IA depuis Hugging Face. Ces services reçoivent votre adresse IP, selon leurs propres politiques de confidentialité (voir la <a href="https://huggingface.co/privacy">politique de confidentialité de Hugging Face</a>).',
+			})} />
+		</section>
+
+		<PrivacyContact />
+	</div>
+
+</Default>

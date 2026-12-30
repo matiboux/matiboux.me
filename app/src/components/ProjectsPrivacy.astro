@@ -1,0 +1,87 @@
+---
+import PrivacyContact from '~/components/PrivacyContact.astro'
+
+import { i18nFactory } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+
+export interface Props
+{
+	// Whether the policy covers projects showing ads
+	hasAds?: boolean
+}
+---
+
+<div class="space-y-8">
+	<p class="text-muted">
+		{_({ en: 'Last updated: December 30, 2026', fr: 'Dernière mise à jour : 30 décembre 2026' })}
+	</p>
+
+	<section class="flow">
+		<h2 class="eyebrow">{_({ en: 'In short', fr: 'En bref' })}</h2>
+		<p>{_({
+			en: 'This policy applies to my projects that link to it. They never use tracking cookies, and never use personally identifiable information for analytics or tracking. Some may offer an account or use essential cookies to work.',
+			fr: 'Cette politique s\'applique à mes projets qui y renvoient. Ils n\'utilisent jamais de cookies de suivi, ni de données permettant de vous identifier à des fins de statistiques ou de suivi. Certains peuvent proposer un compte ou utiliser des cookies essentiels à leur fonctionnement.',
+		})}</p>
+	</section>
+
+	<section class="flow">
+		<h2 class="eyebrow">{_({ en: 'Your content', fr: 'Vos contenus' })}</h2>
+		<p>{_({
+			en: 'Unless a project says otherwise, what you type, open or record in it is processed in your browser and stays on your device.',
+			fr: 'Sauf mention contraire sur un projet, ce que vous y saisissez, ouvrez ou enregistrez est traité dans votre navigateur et reste sur votre appareil.',
+		})}</p>
+	</section>
+
+	<section class="flow">
+		<h2 class="eyebrow">{_({ en: 'Collected information', fr: 'Informations collectées' })}</h2>
+		<ul>
+			<li>
+				<b>{_({ en: 'Account information', fr: 'Informations de compte' })}</b>{' '}
+				{_({
+					en: '(what you provide to sign up, such as your email address), only if a project offers an account and you create one, to let you sign in. It is kept until your account is deleted. An essential cookie may keep you signed in.',
+					fr: '(ce que vous fournissez à l\'inscription, comme votre adresse e-mail), uniquement si un projet propose un compte et que vous en créez un, pour vous permettre de vous connecter. Elles sont conservées jusqu\'à la suppression de votre compte. Un cookie essentiel peut maintenir votre session.',
+				})}
+			</li>
+			<li>
+				<b>{_({ en: 'Anonymous usage statistics', fr: 'Statistiques de fréquentation anonymes' })}</b>{' '}
+				{_({
+					en: '(pages visited, referring site, browser, operating system, type of device, screen size, language and country), to understand how the projects are used. They are collected on a private Umami instance that I host myself. Your IP address helps count unique visitors, but it is not stored.',
+					fr: '(pages visitées, site de provenance, navigateur, système d\'exploitation, type d\'appareil, taille de l\'écran, langue et pays), pour comprendre comment les projets sont utilisés. Elles sont collectées sur une instance privée d\'Umami que j\'héberge moi-même. Votre adresse IP aide à compter les visiteurs uniques, mais n\'est pas conservée.',
+				})}
+			</li>
+			<li>
+				<b>{_({ en: 'Anonymous error and performance reports', fr: 'Rapports d\'erreurs et de performances anonymes' })}</b>{' '}
+				{_({
+					en: '(what went wrong or was slow, on which page, with which browser and operating system), to find and fix problems. They may be collected on a private GlitchTip instance that I host myself. They contain no personal information, and your IP address is anonymized by truncation.',
+					fr: '(la nature de l\'erreur ou de la lenteur, la page, le navigateur et le système d\'exploitation concernés), pour identifier et corriger les problèmes. Ils peuvent être collectés sur une instance privée de GlitchTip que j\'héberge moi-même. Ils ne contiennent aucune information personnelle, et votre adresse IP est anonymisée par troncature.',
+				})}
+			</li>
+		</ul>
+	</section>
+
+	<section class="flow">
+		<h2 class="eyebrow">{_({ en: 'Local data', fr: 'Données locales' })}</h2>
+		<p>{_({
+			en: 'A project may keep your preferences, cached assets and data for its scripts and processes in the storage of your browser. You can delete them at any time by clearing the site data.',
+			fr: 'Un projet peut conserver vos préférences, des ressources en cache et les données de ses scripts et processus dans le stockage de votre navigateur. Vous pouvez les supprimer à tout moment en effaçant les données du site.',
+		})}</p>
+	</section>
+
+	<section class="flow">
+		<h2 class="eyebrow">{_({ en: 'Hosting and external services', fr: 'Hébergement et services externes' })}</h2>
+		<p>{_({
+			en: 'Front ends may be hosted on GitHub Pages, or on my own or rented servers. Back ends, if any, may be hosted on my own or rented servers. For rented servers, see the hosting section of the legal page of the project, if it has one.',
+			fr: 'Les interfaces peuvent être hébergées sur GitHub Pages, ou sur mes propres serveurs ou des serveurs loués. Les services côté serveur, le cas échéant, peuvent être hébergés sur mes propres serveurs ou des serveurs loués. Pour les serveurs loués, consultez la section sur l\'hébergement des mentions légales du projet, le cas échéant.',
+		})}</p>
+		<p set:html={_({
+			en: 'Hosts may log technical data such as your IP address for security purposes. For GitHub, this is described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.',
+			fr: 'Les hébergeurs peuvent journaliser des données techniques, comme votre adresse IP, à des fins de sécurité. Pour GitHub, cela est décrit dans la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.',
+		})} />
+		<p>{_({
+			en: 'A project may request data from third-party services, either from your browser or from its server, including to sign you in. These requests do not share information that identifies you, beyond what signing in requires. As with any web request, a service contacted by your browser receives your IP address.',
+			fr: 'Un projet peut demander des données à des services tiers, depuis votre navigateur ou depuis son serveur, y compris pour vous connecter. Ces requêtes ne transmettent aucune information permettant de vous identifier, au-delà de ce que la connexion exige. Comme pour toute requête web, un service contacté par votre navigateur reçoit votre adresse IP.',
+		})}</p>
+	</section>
+
+	<PrivacyContact />
+</div>

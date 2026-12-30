@@ -42,7 +42,7 @@ test('switches locale from the picker', async ({ page }) =>
 	test.skip(!otherLocale, 'Only one locale configured')
 
 	await page.goto(getLocaleUrl(defaultLocale))
-	await page.locator(`#footer a.button[href="${getLocaleUrl(otherLocale!)}"]`).click()
+	await page.locator(`header a.button[href="${getLocaleUrl(otherLocale!)}"]`).click()
 	await expect(page).toHaveURL(new RegExp(`${getLocaleUrl(otherLocale!)}$`))
 	await expect(
 		page.getByText(

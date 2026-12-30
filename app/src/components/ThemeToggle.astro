@@ -1,0 +1,45 @@
+---
+import { i18nFactory } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+
+const label = _({ en: 'Toggle light and dark theme', fr: 'Basculer entre thème clair et sombre' })
+---
+
+<button type="button" class="theme-toggle icon-btn" aria-label={label} title={label} hidden>
+	<span class="icon-light icon-[mdi--weather-night] size-5"></span>
+	<span class="icon-dark icon-[mdi--white-balance-sunny] size-5"></span>
+</button>
+
+<style>
+.icon-dark { display: none }
+@media (prefers-color-scheme: dark) {
+	:global(:root:not([data-theme])) .icon-light { display: none }
+	:global(:root:not([data-theme])) .icon-dark { display: inline-block } }
+:global(:root[data-theme='dark']) .icon-light { display: none }
+:global(:root[data-theme='dark']) .icon-dark { display: inline-block }
+</style>
+
+<script>
+	const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
+
+	for (const button of document.querySelectorAll<HTMLButtonElement>('button.theme-toggle'))
+	{
+		button.hidden = false
+		button.addEventListener('click', () =>
+			{
+				const root = document.documentElement
+				const current = root.dataset['theme'] ?? (prefersDark.matches ? 'dark' : 'light')
+				const next = current === 'dark' ? 'light' : 'dark'
+				root.dataset['theme'] = next
+
+				try
+				{
+					localStorage.setItem('theme', next)
+				}
+				catch
+				{
+					// Storage is unavailable: the choice only lasts for this page
+				}
+			})
+	}
+</script>

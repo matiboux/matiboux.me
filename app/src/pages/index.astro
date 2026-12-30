@@ -3,6 +3,7 @@ import { getAbsoluteLocaleUrl } from 'astro:i18n'
 import { load } from 'js-yaml'
 
 import Default from '~/layouts/Default.astro'
+import Avatar from '~/components/Avatar.astro'
 
 import { i18nFactory, defaultLocale } from '~/i18n'
 const _ = i18nFactory(Astro.currentLocale as any)
@@ -12,6 +13,39 @@ import aboutYml from '~/data/about.yml?raw'
 const about = load(aboutYml) as any
 
 const title = 'Mathieu GUÉRIN'
+
+const cards = [
+	{
+		href: 'https://matiboux.dev/',
+		icon: 'fab fa-github',
+		label: _({ en: 'Open-Source Repositories', fr: 'Repositories Open-Source' }),
+	},
+	{
+		href: _url('/cv'),
+		icon: 'fas fa-id-card',
+		label: `Curriculum Vitae ${_({ en: '(detailed)', fr: '(détaillé)' })}`,
+	},
+	{
+		href: 'https://resume.matiboux.me/',
+		icon: 'fas fa-file-lines',
+		label: _({ en: 'Resume (printable PDF)', fr: 'CV (PDF imprimable)' }),
+	},
+	{
+		href: _url('/timeline'),
+		icon: 'fas fa-stream',
+		label: _({ en: 'Work timeline', fr: 'Chronologie de travail' }),
+	},
+	{
+		href: _url('/about'),
+		icon: 'fas fa-user',
+		label: _({ en: 'About me', fr: 'À propos de moi' }),
+	},
+	{
+		href: _url('/donate'),
+		icon: 'far fa-heart',
+		label: _({ en: 'Donate', fr: 'Faire un don' }),
+	},
+]
 ---
 
 <Default
@@ -19,9 +53,12 @@ const title = 'Mathieu GUÉRIN'
 	title={title}
 >
 
-	<div class="row">
-		<div class="col-lg-5 mb-4 mb-lg-0 text-center text-sm-start">
-			<p>
+	<section class="flex flex-col-reverse items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
+		<div class="max-w-2xl">
+			<h1 class="mb-5">{title}</h1>
+
+			<div class="space-y-4 text-lg text-muted">
+				<p>
 				<Fragment set:html={_({
 					en: `
 						Currently in my final year as an IT engineer student at
@@ -41,13 +78,13 @@ const title = 'Mathieu GUÉRIN'
 					fr: 'Je suis impliqué dans divers projets, à la fois dans le cadre de mon cursus, et en tant que hobby.',
 				})} />
 			</p>
-			<p>
+				<p>
 				<Fragment set:html={_({
 					en: 'I am currently looking for a job or internship starting in February 2023.',
 					fr: 'Je suis actuellement à la recherche d\'un emploi ou d\'un stage à partir de février 2023.',
 				})} />
 			</p>
-			<p>
+				<p>
 				<Fragment set:html={_({
 					en: 'On this website you can find information about me and my projects.',
 					fr: 'Sur ce site, vous pouvez trouver des informations sur moi et mes projets.',
@@ -57,106 +94,63 @@ const title = 'Mathieu GUÉRIN'
 					fr: 'Vous pouvez également me trouver sur les plateformes suivantes :',
 				})} />
 			</p>
-			<ul class="social-icons">
+			</div>
+
+			<ul class="mt-5 flex justify-center gap-3 md:justify-start">
 				{['linkedin', 'github'].map(service =>
 					about.social[service]
-						? <Fragment>
-							<li class={service}>
-								<a href={about.social[service].href}>
-									<i class={`${about.social[service].icon} fa-fw`}></i>
-								</a>
-							</li>
-							{' '}
-						</Fragment>
+						? <li class={service}>
+							<a href={about.social[service].href} class="icon-btn size-11 text-xl" aria-label={service}>
+								<i class={`${about.social[service].icon} fa-fw`}></i>
+							</a>
+						</li>
 						: undefined
 				)}
 			</ul>
-			<p>
-				<Fragment set:html={_({
-					en: 'You can contact me via:',
-					fr: 'Vous pouvez me contacter via :',
-				})} /> <br />
-				<i class={about.social.telegram.icon}></i> <a href={about.social.telegram.href}>Telegram</a>,{' '}
-				<Fragment set:html={_('or')} /> <br />
-				<i class={about.social.discord.icon}></i> <a href={about.social.discord.href}>Discord</a> ({about.social.discord.handle}),{' '}
-				<Fragment set:html={_('or')} /> <br />
-				<i class={about.social.proemail.icon}></i> <a href={about.social.proemail.href}>Email</a>{' '}
-				(<Fragment set:html={_({
-					en: 'for professional inquiries',
-					fr: 'pour les demandes professionnelles',
-				})} />)
-			</p>
 		</div>
-		<div class="col-lg-7">
-			<div class="list-group list-group-dark">
-				<!-- <a href="https://matiboux.com/" class="list-group-item list-group-item-action">
-					<i class="fas fa-archive fa-fw"></i> Projects Platform</a> -->
-				<a href="https://matiboux.dev/" class="list-group-item list-group-item-action">
-					<i class="fab fa-github fa-fw"></i>{' '}
-					<Fragment set:html={_({
-						en: 'Open-Source Repositories',
-						fr: 'Repositories Open-Source',
-					})} />
+
+		<Avatar width={448} class="size-44 shrink-0 rounded-full object-cover ring-4 ring-line md:size-56" />
+	</section>
+
+	<ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		{cards.map(card =>
+			<li>
+				<a href={card.href} class="card group flex h-full items-center gap-4">
+					<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-soft text-lg text-muted transition-colors group-hover:bg-soft-strong">
+						<i class={`${card.icon} fa-fw`}></i>
+					</span>
+					<span class="font-medium">{card.label}</span>
 				</a>
-				<a href={_url('/cv')} class="list-group-item list-group-item-action">
-					<i class="fas fa-id-card fa-fw"></i>{' '}
-					Curriculum Vitae{' '}
-					<Fragment set:html={_({
-						en: '(detailed)',
-						fr: '(détaillé)',
-					})} />
+			</li>
+		)}
+	</ul>
+
+	<section class="card mt-8">
+		<p class="mb-4 font-medium">
+			<Fragment set:html={_({
+				en: 'You can contact me via:',
+				fr: 'Vous pouvez me contacter via :',
+			})} />
+		</p>
+		<ul class="flex flex-wrap gap-3">
+			<li>
+				<a href={about.social.proemail.href} class="btn">
+					<i class={`${about.social.proemail.icon}`}></i> Email
+					<span class="font-normal">(<Fragment set:html={_({
+						en: 'for professional inquiries',
+						fr: 'pour les demandes professionnelles',
+					})} />)</span>
 				</a>
-				<a href="https://resume.matiboux.me/" class="list-group-item list-group-item-action">
-					<i class="fas fa-file-lines fa-fw"></i>{' '}
-					<Fragment set:html={_({
-						en: 'Resume (printable PDF)',
-						fr: 'CV (PDF imprimable)',
-					})} />
-				</a>
-				<a href={_url('/timeline')} class="list-group-item list-group-item-action">
-					<i class="fas fa-stream fa-fw"></i>{' '}
-					<Fragment set:html={_({
-						en: 'Work timeline',
-						fr: 'Chronologie de travail',
-					})} />
-				</a>
-				<a href={_url('/about')} class="list-group-item list-group-item-action">
-					<i class="fas fa-user fa-fw"></i>{' '}
-					<Fragment set:html={_({
-						en: 'About me',
-						fr: 'À propos de moi',
-					})} />
-				</a>
-				<a href={_url('/donate')} class="list-group-item list-group-item-action">
-					<i class="far fa-heart fa-fw"></i>{' '}
-					<Fragment set:html={_({
-						en: 'Donate',
-						fr: 'Faire un don',
-					})} />
-				</a>
-				<a href={_url('/legal')} class="list-group-item list-group-item-action">
-					<i class="fas fa-balance-scale fa-fw"></i>{' '}
-					<Fragment set:html={_({
-						en: 'Legal',
-						fr: 'Mentions Légales',
-					})} />
-				</a>
-			</div>
-		</div>
-	</div>
+			</li>
+		</ul>
+		<ul class="mt-3 flex flex-wrap gap-3">
+			<li>
+				<a href={about.social.telegram.href} class="btn"><i class={`${about.social.telegram.icon}`}></i> Telegram</a>
+			</li>
+			<li>
+				<a href={about.social.discord.href} class="btn"><i class={`${about.social.discord.icon}`}></i> Discord <span class="text-muted">({about.social.discord.handle})</span></a>
+			</li>
+		</ul>
+	</section>
 
 </Default>
-
-<style>
-.social-icons { list-style: none; padding: 0 }
-.social-icons li { display: inline; font-size: 2em }
-.social-icons li a { color: #f0f0f0; text-decoration: none }
-.social-icons li a:hover, .social-icons li a:focus { color: #50a0f0 }
-
-.list-group-dark .list-group-item { background-color: #404040; border-color: rgba(0, 0, 0, .125) }
-.list-group-dark .list-group-item-action { color: #f0f0f0 }
-.list-group-dark .list-group-item-action:hover,
-.list-group-dark .list-group-item-action:focus
-	{ color: #f0f0f0; background-color: #3c3c3c }
-.list-group-dark .list-group-item-action:active { color: #f0f0f0; background-color: #383838 }
-</style>

@@ -1,0 +1,45 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n'
+
+import LocalePicker from '~/components/LocalePicker.astro'
+import ThemeToggle from '~/components/ThemeToggle.astro'
+
+import { i18nFactory, defaultLocale } from '~/i18n'
+const _ = i18nFactory(Astro.currentLocale as any)
+const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
+
+const links = [
+	{ path: '/cv', label: 'CV' },
+	{ path: '/timeline', label: _({ en: 'Timeline', fr: 'Chronologie' }) },
+	{ path: '/about', label: _({ en: 'About', fr: 'À propos' }) },
+	{ path: '/donate', label: _({ en: 'Donate', fr: 'Don' }) },
+]
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '')
+const isCurrent = (path: string) => new URL(_url(path), Astro.url).pathname.replace(/\/+$/, '') === currentPath
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-bg/80 backdrop-blur print:hidden">
+	<div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 px-4 py-3 sm:px-6">
+		<a href={_url('/')} class="text-lg font-bold tracking-tight text-fg no-underline">
+			Matiboux.me
+		</a>
+
+		<nav class="order-last -mx-3 flex w-full overflow-x-auto pt-2 sm:order-none sm:mx-0 sm:w-auto sm:pt-0">
+			{links.map(link =>
+				<a
+					href={_url(link.path)}
+					class="rounded-full px-3 py-1 text-sm font-medium whitespace-nowrap text-muted no-underline transition hover:bg-ghost hover:text-fg hover:no-underline aria-[current=page]:bg-raised aria-[current=page]:text-fg"
+					aria-current={isCurrent(link.path) ? 'page' : undefined}
+				>
+					{link.label}
+				</a>
+			)}
+		</nav>
+
+		<div class="ml-auto flex items-center gap-2">
+			<LocalePicker />
+			<ThemeToggle />
+		</div>
+	</div>
+</header>

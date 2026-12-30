@@ -19,9 +19,10 @@ const defaultAuthor = 'Matiboux'
 
 <Default
 	{...Astro.props}
+	containerClass='max-w-3xl'
 >
 
-	<small>
+	<p class="-mt-5 mb-8 text-sm text-muted">
 		{Astro.props.frontmatter.date &&
 			<Fragment set:html={
 				(new Date(Astro.props.frontmatter.date))
@@ -34,15 +35,19 @@ const defaultAuthor = 'Matiboux'
 			<Fragment set:html={`by ${Astro.props.frontmatter.author}`} /> ||
 			<Fragment set:html={`by ${defaultAuthor}`} />
 		}
-	</small>
+	</p>
 
-	<slot />
+	<article class="flow">
+		<slot />
+	</article>
 
 	{Astro.props.frontmatter.tags &&
-		<small>
-			<i class="fas fa-tag fa-fw" data-toggle="tooltip" data-placement="left" title="Tags"></i>{' '}
-			Tags: <em><Fragment set:html={Astro.props.frontmatter.tags.join('</em>, <em>')} /></em>
-		</small>
+		<ul class="mt-10 flex flex-wrap items-center gap-2 border-t border-line pt-6" aria-label="Tags">
+			<li class="text-muted"><i class="fas fa-tag fa-fw" title="Tags"></i></li>
+			{Astro.props.frontmatter.tags.map(tag =>
+				<li class="chip">{tag}</li>
+			)}
+		</ul>
 	}
 
 </Default>

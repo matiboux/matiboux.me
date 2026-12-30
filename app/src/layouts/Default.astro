@@ -1,20 +1,14 @@
 ---
-import { getAbsoluteLocaleUrl } from 'astro:i18n'
-
 import DefaultBase from '~/layouts/DefaultBase.astro'
 import type { Props as BaseProps } from '~/layouts/DefaultBase.astro'
-import Avatar from '~/components/Avatar.astro'
+import Header from '~/components/Header.astro'
 import Footer from '~/components/Footer.astro'
-
-import { defaultLocale, i18nFactory } from '~/i18n'
-const _url = (path?: string) => getAbsoluteLocaleUrl(Astro.currentLocale ?? defaultLocale, path)
-const _ = i18nFactory(Astro.currentLocale as any)
 
 export interface Props extends BaseProps
 {
 	containerClass?: string
+	// The home page renders its own heading
 	isHome?: boolean
-	showAvatar?: boolean
 }
 ---
 
@@ -23,21 +17,13 @@ export interface Props extends BaseProps
 	socialUrl={Astro.props.socialUrl ?? Astro.site}
 >
 
-	<main id="main">
-		<div class:list={['container', Astro.props.containerClass]}>
+	<Header />
+
+	<main id="main" class="flex-1 px-4 py-10 sm:px-6 sm:py-14">
+		<div class:list={['mx-auto w-full', Astro.props.containerClass ?? 'max-w-5xl']}>
 			{Astro.props.isHome !== true &&
-				<a href={_url('/')}>
-					&lsaquo; {_('Back to home page')}
-				</a>
+				<h1 class="mb-8">{Astro.props.title}</h1>
 			}
-
-			<div class="title">
-				{Astro.props.showAvatar === true &&
-					<Avatar />
-				}
-
-				<h1>{Astro.props.title}</h1>
-			</div>
 
 			<slot />
 		</div>
@@ -46,27 +32,3 @@ export interface Props extends BaseProps
 	<Footer />
 
 </DefaultBase>
-
-<style>
-/** Special wrappers */
-
-.title {
-	margin-bottom: 1.5rem;
-	padding-bottom: .5rem;
-	border-bottom: 2px solid #808080;
-	text-align: center;
-}
-.title h1 { font-weight: bold; margin-bottom: 0 }
-.title :global(img) {
-	display: block;
-	max-height: 120px;
-	margin: 0 auto .5rem;
-	border: 2px solid #306090;
-	border-radius: 5px;
-}
-
-@media (min-width: 576px) {
-	.title { text-align: left }
-	.title :global(img), .title h1 { display: inline-block; vertical-align: bottom }
-	.title :global(img) { margin-bottom: 0; margin-right: 1rem } }
-</style>

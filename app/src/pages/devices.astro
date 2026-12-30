@@ -17,30 +17,32 @@ const description = _({
 <Default
 	title={title}
 	description={description}
-	containerClass='mw-lg'
+	containerClass='max-w-4xl'
 >
 
-	<p>
+	<p class="text-muted">
 		<Fragment set:html={_({
 			'en': 'The computer devices I had in my life: desktop computers, laptops, and smartphones.',
 			'fr': 'Les appareils informatiques que j\'ai eu dans ma vie : ordinateurs de bureau, portables, et smartphones.',
 		})} />
 	</p>
 
-	<h2>
+	<h2 class="mt-10 mb-4">
 		<Fragment set:html={_({
 			'en': 'Computers',
 			'fr': 'Ordinateurs',
 		})} />
 	</h2>
 
-	<div class="devices-items">
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-desktop fa-fw"></i>
+	<div class="devices-items grid gap-4 md:grid-cols-2">
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-desktop fa-fw"></i>
+				</span>
+				<p class="font-semibold">Oct. 1, 2021 – Today</p>
 			</div>
 			<div class="content">
-				<p class="date">Oct. 1, 2021 – Today</p>
 				<ul>
 					<li><i class="icon fab fa-windows fa-fw"></i> <small>OS:</small> Windows 11 Pro (64 bits)</li>
 					<li><i class="icon fas fa-microchip fa-fw"></i> <small>CPU:</small> AMD Ryzen 3700X <small>@ 3.60GHz – 8 cores, 16 threads</small></li>
@@ -55,12 +57,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-laptop fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-laptop fa-fw"></i>
+				</span>
+				<p class="font-semibold">??? – Today</p>
 			</div>
 			<div class="content">
-				<p class="date">??? – Today</p>
 				<ul>
 					<li><i class="icon fab fa-windows fa-fw"></i> <small>OS:</small> Windows 11 Home (64 bits)</li>
 					<li><i class="icon fas fa-microchip fa-fw"></i> <small>CPU:</small> Intel Core i5-8250U <small>@ 1.60GHz – 4 cores, 8 threads</small></li>
@@ -71,12 +75,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-desktop fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-desktop fa-fw"></i>
+				</span>
+				<p class="font-semibold">??? – Sept. 25, 2021 (7 years ?)</p>
 			</div>
 			<div class="content">
-				<p class="date">??? – Sept. 25, 2021 (7 years ?)</p>
 				<ul>
 					<li><i class="icon fab fa-windows fa-fw"></i> <small>OS:</small> Windows 10 Home (64 bits)</li>
 					<li><i class="icon fas fa-microchip fa-fw"></i> <small>CPU:</small> Intel Core i7-4790K <small>@ 4.00GHz – 4 cores, 8 threads</small></li>
@@ -90,12 +96,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-laptop fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-laptop fa-fw"></i>
+				</span>
+				<p class="font-semibold">??? – ???</p>
 			</div>
 			<div class="content">
-				<p class="date">??? – ???</p>
 				<ul>
 					<li><i class="icon fab fa-windows fa-fw"></i> <small>OS:</small> Windows 10 Home (64 bits)</li>
 					<li><i class="icon fas fa-microchip fa-fw"></i> <small>CPU:</small> Intel Core i5-2450M <small>@ 2.50GHz – 2 cores, 4 threads</small></li>
@@ -108,20 +116,22 @@ const description = _({
 		</div>
 	</div>
 
-	<h2>
+	<h2 class="mt-10 mb-4">
 		<Fragment set:html={_({
 			'en': 'Phones',
 			'fr': 'Téléphones',
 		})} />
 	</h2>
 
-	<div class="devices-items">
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-mobile-alt fa-fw"></i>
+	<div class="devices-items grid gap-4 md:grid-cols-2">
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-mobile-alt fa-fw"></i>
+				</span>
+				<p class="font-semibold">Aug. 1, 2021 – Today</p>
 			</div>
 			<div class="content">
-				<p class="date">Aug. 1, 2021 – Today</p>
 				<ul>
 					<li><i class="icon fas fa-mobile-alt fa-fw"></i> <small>Device:</small> OnePlus 7 Pro</li>
 					<li><i class="icon fab fa-android fa-fw"></i> <small>OS:</small> Android 9 <small>to</small> Android 10</li>
@@ -133,12 +143,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-mobile-alt fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-mobile-alt fa-fw"></i>
+				</span>
+				<p class="font-semibold">July 2016 (?) – July 31, 2021 (5 years)</p>
 			</div>
 			<div class="content">
-				<p class="date">July 2016 (?) – July 31, 2021 (5 years)</p>
 				<ul>
 					<li><i class="icon fas fa-mobile-alt fa-fw"></i> <small>Device:</small> OnePlus 3</li>
 					<li><i class="icon fab fa-android fa-fw"></i> <small>OS:</small> Android 6 <small>to</small> Android 9</li>
@@ -150,12 +162,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-mobile-alt fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-mobile-alt fa-fw"></i>
+				</span>
+				<p class="font-semibold">Apr. 2014 (?) – July 2016 (?) (2 years)</p>
 			</div>
 			<div class="content">
-				<p class="date">Apr. 2014 (?) – July 2016 (?) (2 years)</p>
 				<ul>
 					<li><i class="icon fas fa-mobile-alt fa-fw"></i> <small>Device:</small> Wiko Wax 4G</li>
 					<li><i class="icon fab fa-android fa-fw"></i> <small>OS:</small> Android 4.3 <small>to</small> Android 4.4</li>
@@ -167,12 +181,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-mobile-alt fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-mobile-alt fa-fw"></i>
+				</span>
+				<p class="font-semibold">??? – ???</p>
 			</div>
 			<div class="content">
-				<p class="date">??? – ???</p>
 				<ul>
 					<li><i class="icon fas fa-mobile-alt fa-fw"></i> <small>Device:</small> Samsung Galaxy Y</li>
 					<li><i class="icon fab fa-android fa-fw"></i> <small>OS:</small> Android 2.3</li>
@@ -184,12 +200,14 @@ const description = _({
 				</ul>
 			</div>
 		</div>
-		<div class="item">
-			<div class="type">
-				<i class="fas fa-mobile-alt fa-fw"></i>
+		<div class="item card break-inside-avoid">
+			<div class="mb-4 flex items-center gap-3">
+				<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-raised text-lg text-muted">
+					<i class="fas fa-mobile-alt fa-fw"></i>
+				</span>
+				<p class="font-semibold">??? – ???</p>
 			</div>
 			<div class="content">
-				<p class="date">??? – ???</p>
 				<ul>
 					<li><i class="icon fas fa-mobile-alt fa-fw"></i> <small>Device:</small> Samsung ...</li>
 					<li><i class="icon fas fa-fw"></i> <small>OS:</small> Not Android</li>
@@ -204,22 +222,8 @@ const description = _({
 </Default>
 
 <style>
-.devices-items { margin-bottom: 1rem; padding-top: .5rem; padding-left: 0; border-left: 0 }
-
-.devices-items .item { display: flex; margin-bottom: 1rem; align-items: flex-start; justify-content: left }
-@media print {
-	.devices-items .item { page-break-inside: avoid } }
-
-.devices-items .item > .type { background-color: #f0f0f0; width: 60px; line-height: 60px; color: #202020; font-size: 1.5em; text-align: center; border-radius: 50%; }
-
-.devices-items .item > .content { margin-left: 1rem; padding-left: 1rem; border-left: 2px solid #f0f0f0 }
-.devices-items .item > .content > * { margin-bottom: 5px; font-size: 14px }
-.devices-items .item > .content .date { font-weight: 500 }
-@media not print {
-	.devices-items .item > .content .date { color: #c0c0c0 }
-	.devices-items .item.toggle:hover > .meta .date,
-	.devices-items .item.toggle:focus > .meta .date
-		{ color: #d0d0d0 } }
-.devices-items .item > .content ul .icon { margin-top: 4px; margin-left: -40px; position: absolute }
-.devices-items .item > .content ul small { color: #c0c0c0; font-size: .9em; }
+.devices-items .content ul { font-size: .875rem }
+.devices-items .content li { position: relative; padding: .25rem 0 .25rem 1.75rem }
+.devices-items .content .icon { position: absolute; top: .55rem; left: 0; color: var(--color-muted) }
+.devices-items .content small { font-size: .9em; color: var(--color-muted) }
 </style>

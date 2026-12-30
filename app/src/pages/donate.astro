@@ -67,10 +67,10 @@ const copiedLabel = _({ en: 'Copied!', fr: 'Copié !' })
 <Default
 	title={title}
 	description={description}
-	containerClass='mw-md'
+	containerClass='max-w-3xl'
 >
 
-	<p>
+	<p class="text-lg text-muted">
 		<Fragment set:html={_({
 			'en': 'You want to support me or my work?',
 			'fr': 'Vous voulez me soutenir moi ou mon travail ?',
@@ -80,9 +80,8 @@ const copiedLabel = _({ en: 'Copied!', fr: 'Copié !' })
 			'fr': 'Vous pouvez me soutenir en faisant un don ou en utilisant certains des codes de parrainage ci-dessous !',
 		})} />
 	</p>
-	<hr />
 
-	<h2>
+	<h2 class="mt-10 mb-2">
 		<i class="fas fa-money-check-alt fa-fw"></i>{' '}
 		<Fragment set:html={_({
 			'en': 'Donate some money',
@@ -96,37 +95,34 @@ const copiedLabel = _({ en: 'Copied!', fr: 'Copié !' })
 		})} />
 	</p>
 
-	<div class="row">
+	<div class="mt-4 grid gap-4 sm:grid-cols-2">
 		{platforms.map(platform =>
-			<div class="col-sm-6 mb-3">
-				<a href={platform.href} class="platform d-block h-100 p-3 rounded text-decoration-none" target="_blank" rel="noopener">
-					<b class="d-block"><i class={`${platform.icon} fa-fw`}></i> {platform.name}</b>
-					<small>{platform.text}</small>
-				</a>
-			</div>
+			<a href={platform.href} class="card block" target="_blank" rel="noopener">
+				<b class="block"><i class={`${platform.icon} fa-fw text-muted`}></i> {platform.name}</b>
+				<small class="text-muted">{platform.text}</small>
+			</a>
 		)}
 	</div>
 
-	<h3 class="h5 mt-3">
+	<h3 class="mt-8 mb-3">
 		<Fragment set:html={_({
 			'en': 'Cryptocurrencies',
 			'fr': 'Cryptomonnaies',
 		})} />
 	</h3>
-	<ul class="list-unstyled">
+	<ul class="card divide-y divide-line py-1!">
 		{wallets.map(wallet =>
-			<li class="mb-3">
-				<div><i class={`${wallet.icon} fa-fw`}></i> {wallet.name}</div>
-				<code class="text-break me-2">{wallet.address}</code>{' '}
-				<button type="button" class="copy btn btn-outline-light btn-sm" data-copy={wallet.address} data-copied={copiedLabel} hidden>
+			<li class="flex flex-wrap items-center gap-x-3 py-2 text-sm sm:flex-nowrap">
+				<span class="flex-1 font-medium sm:w-52 sm:flex-none"><i class={`${wallet.icon} fa-fw`}></i> {wallet.name}</span>
+				<code class="order-last w-full text-xs break-all text-muted sm:order-none sm:w-auto sm:flex-1">{wallet.address}</code>
+				<button type="button" class="copy btn btn-sm shrink-0" data-copy={wallet.address} data-copied={copiedLabel} hidden>
 					{copyLabel}
 				</button>
 			</li>
 		)}
 	</ul>
-	<hr />
 
-	<h2>
+	<h2 class="mt-10 mb-2">
 		<i class="far fa-heart fa-fw"></i>{' '}
 		<Fragment set:html={_({
 			'en': 'Use my referral codes',
@@ -140,77 +136,82 @@ const copiedLabel = _({ en: 'Copied!', fr: 'Copié !' })
 		})} />
 	</p>
 
-	<p>
-		<b set:html={_({
-			'en': 'Marketplaces',
-			'fr': 'Sites de vente',
-		})} /><Fragment set:html={_({
-			'en': ':',
-			'fr': ' :',
-		})} />{' '}
-		<Fragment set:html={_({
-			'en': 'If you\'d like to buy on these platforms, help me at the same time!',
-			'fr': 'Si vous voulez acheter sur ces plateformes, aidez-moi en même temps !',
-		})} />
-	</p>
-	<ul>
-		<li class="mb-1">
-			<Fragment set:html={_({
-				'en': 'For buying games:',
-				'fr': 'Pour acheter des jeux :',
-			})} />{' '}
-			<a href="https://www.instant-gaming.com/igr/Matiboux/" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
-				Instant-Gaming
-			</a>{' '}
-			<a href="https://www.g2a.com/r/matiboux" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
-				G2A
-			</a>{' '}
-			<a href="https://plus.g2a.com/r/matiboux" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
-				G2A Plus
-			</a>
-		</li>
-	</ul>
-
-	<!-- <p><b>Specific items</b>: If you're interested in the following items, you can help too.</p> -->
-	<p>
-		<b set:html={_({
-			'en': 'Specific items',
-			'fr': 'Articles spécifiques',
-		})} /><Fragment set:html={_({
-			'en': ':',
-			'fr': ' :',
-		})} />{' '}
-		<Fragment set:html={_({
-			'en': 'If you\'re interested in the following items, you can help me too.',
-			'fr': 'Si vous êtes intéressé par les articles suivants, vous pouvez aussi m\'aider.',
-		})} />
-	</p>
-	<ul>
-		<li class="mb-1">
-			<Fragment set:html={_({
-				'en': 'For a new subscription:',
-				'fr': 'Pour une nouvelle souscription :',
-			})} />{' '}
-			<a href="https://www.humblebundle.com/subscription?refc=E6Zs1K" class="btn btn-danger btn-sm" target="_blank" rel="noopener">
-				Humble Choice
-			</a>{' '}
-			(Humble Bundle)
-		</li>
-		<li class="mb-1">
-			<Fragment set:html={_({
-				'en': 'For buying:',
-				'fr': 'Pour acheter :',
-			})} />{' '}
-			<a href="https://robertsspaceindustries.com/enlist?referral=STAR-XZ6C-RP3C" class="btn btn-dark btn-sm" target="_blank" rel="noopener">
-				Star Citizen / Squadron 42
-			</a>{' '}
-			(Roberts Space Industries). <br />
-			<Fragment set:html={_({
-				'en': '(plus, it gives you some extra in-game money!)',
-				'fr': '(en plus, ça vous donne un peu d\'argent bonus en jeu !)',
-			})} />
-		</li>
-	</ul>
+	<div class="card mt-4 divide-y divide-line">
+		<div class="pb-4">
+			<p>
+				<b set:html={_({
+					'en': 'Marketplaces',
+					'fr': 'Sites de vente',
+				})} /><Fragment set:html={_({
+					'en': ':',
+					'fr': ' :',
+				})} />{' '}
+				<Fragment set:html={_({
+					'en': 'If you\'d like to buy on these platforms, help me at the same time!',
+					'fr': 'Si vous voulez acheter sur ces plateformes, aidez-moi en même temps !',
+				})} />
+			</p>
+			<ul class="mt-3 space-y-3">
+				<li class="leading-loose">
+					<Fragment set:html={_({
+						'en': 'For buying games:',
+						'fr': 'Pour acheter des jeux :',
+					})} />{' '}
+					<a href="https://www.instant-gaming.com/igr/Matiboux/" class="btn btn-sm" target="_blank" rel="noopener">
+						Instant-Gaming
+					</a>{' '}
+					<a href="https://www.g2a.com/r/matiboux" class="btn btn-sm" target="_blank" rel="noopener">
+						G2A
+					</a>{' '}
+					<a href="https://plus.g2a.com/r/matiboux" class="btn btn-sm" target="_blank" rel="noopener">
+						G2A Plus
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="pt-4">
+			<!-- <p><b>Specific items</b>: If you're interested in the following items, you can help too.</p> -->
+			<p>
+				<b set:html={_({
+					'en': 'Specific items',
+					'fr': 'Articles spécifiques',
+				})} /><Fragment set:html={_({
+					'en': ':',
+					'fr': ' :',
+				})} />{' '}
+				<Fragment set:html={_({
+					'en': 'If you\'re interested in the following items, you can help me too.',
+					'fr': 'Si vous êtes intéressé par les articles suivants, vous pouvez aussi m\'aider.',
+				})} />
+			</p>
+			<ul class="mt-3 space-y-3">
+				<li class="leading-loose">
+					<Fragment set:html={_({
+						'en': 'For a new subscription:',
+						'fr': 'Pour une nouvelle souscription :',
+					})} />{' '}
+					<a href="https://www.humblebundle.com/subscription?refc=E6Zs1K" class="btn btn-sm" target="_blank" rel="noopener">
+						Humble Choice
+					</a>{' '}
+					(Humble Bundle)
+				</li>
+				<li class="leading-loose">
+					<Fragment set:html={_({
+						'en': 'For buying:',
+						'fr': 'Pour acheter :',
+					})} />{' '}
+					<a href="https://robertsspaceindustries.com/enlist?referral=STAR-XZ6C-RP3C" class="btn btn-sm" target="_blank" rel="noopener">
+						Star Citizen / Squadron 42
+					</a>{' '}
+					(Roberts Space Industries). <br />
+					<Fragment set:html={_({
+						'en': '(plus, it gives you some extra in-game money!)',
+						'fr': '(en plus, ça vous donne un peu d\'argent bonus en jeu !)',
+					})} />
+				</li>
+			</ul>
+		</div>
+	</div>
 
 </Default>
 
@@ -234,9 +235,3 @@ const copiedLabel = _({ en: 'Copied!', fr: 'Copié !' })
 		}
 	}
 </script>
-
-<style>
-.platform { background: #2c2c2c; border: 1px solid #404040; color: #f0f0f0 }
-.platform:hover, .platform:focus { background: #343434; border-color: #50a0f0; color: #f0f0f0 }
-.platform small { color: #c0c0c0 }
-</style>

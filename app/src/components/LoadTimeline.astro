@@ -22,201 +22,126 @@ export interface Props
 const {
 	items,
 } = Astro.props
+
+const categories: Record<string, { label: string, icon: string }> = {
+	personal: { label: 'Personal', icon: 'fas fa-user' },
+	work: { label: 'Work', icon: 'fas fa-briefcase' },
+	school: { label: 'School', icon: 'fas fa-university' },
+	knowledge: { label: 'Knowledge', icon: 'fas fa-graduation-cap' },
+	award: { label: 'Award', icon: 'fas fa-award' },
+	domain: { label: 'Domain', icon: 'fas fa-globe' },
+}
+
+const statuses: Record<string, { label: string, icon: string }> = {
+	active: { label: 'Active', icon: 'fas fa-star' },
+	finished: { label: 'Finished', icon: 'fas fa-check' },
+	standby: { label: 'Standby', icon: 'fas fa-pause' },
+	inactive: { label: 'Inactive', icon: 'far fa-star' },
+	replaced: { label: 'Replaced', icon: 'fas fa-times' },
+	left: { label: 'Left', icon: 'fas fa-sign-out-alt' },
+	dead: { label: 'Dead', icon: 'fas fa-times' },
+}
+
+const groups = [
+	{ key: 'languages', className: 'language', icon: 'fas fa-code', title: 'Languages' },
+	{ key: 'tools', className: 'tool', icon: 'fas fa-toolbox', title: 'Tools' },
+	{ key: 'libraries', className: 'library', icon: 'fas fa-book', title: 'Libraries' },
+	{ key: 'tags', className: 'tag', icon: 'fas fa-tag', title: 'Tags' },
+] as const
 ---
+
+
 
 {items &&
 	<div class="timeline-items">
-		{items.map(item =>
-			<div class="item">
-				<div class="date">
-					<p>{item.date}</p>
+		{items.map(item => {
+			const category = categories[item.category]
+			const status = statuses[item.status]
 
-					{(
-						item.category == 'personal' &&
-						<a class="badge rounded-pill text-bg-primary" href="#"><i class="fas fa-user fa-fw"></i> Personal</a>
-					) ||
-					(
-						item.category == 'work' &&
-						<a class="badge rounded-pill text-bg-success" href="#"><i class="fas fa-briefcase fa-fw"></i> Work</a>
-					) ||
-					(
-						item.category == 'school' &&
-						<a class="badge rounded-pill text-bg-info" href="#"><i class="fas fa-university fa-fw"></i> School</a>
-					) ||
-					(
-						item.category == 'knowledge' &&
-						<a class="badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-graduation-cap fa-fw"></i> Knowledge</a>
-					) ||
-					(
-						item.category == 'award' &&
-						<a class="category badge rounded-pill text-bg-primary" href="#"><i class="fas fa-award fa-fw"></i> Award</a>
-					) ||
-					(
-						item.category == 'domain' &&
-						<a class="category badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-globe fa-fw"></i> Domain</a>
-					)}{' '}
+			return (
+				<article class="item">
+					<div class="date">
+						<p class="text-sm font-semibold">{item.date}</p>
+					</div>
 
-					{(
-						item.status == 'active' &&
-						<a class="badge rounded-pill text-bg-primary" href="#"><i class="fas fa-star fa-fw"></i> Active</a>
-					) ||
-					(
-						item.status == 'finished' &&
-						<a class="badge rounded-pill text-bg-success" href="#"><i class="fas fa-check fa-fw"></i> Finished</a>
-					) ||
-					(
-						item.status == 'standby' &&
-						<a class="badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-pause fa-fw"></i> Standby</a>
-					) ||
-					(
-						item.status == 'inactive' &&
-						<a class="badge rounded-pill text-bg-warning" href="#"><i class="far fa-star fa-fw"></i> Inactive</a>
-					) ||
-					(
-						item.status == 'replaced' &&
-						<a class="badge rounded-pill text-bg-secondary" href="#"><i class="fas fa-times fa-fw"></i> Replaced</a>
-					) ||
-					(
-						item.status == 'left' &&
-						<a class="badge rounded-pill text-bg-danger" href="#"><i class="fas fa-sign-out-alt fa-fw"></i> Left</a>
-					) ||
-					(
-						item.status == 'dead' &&
-						<a class="badge rounded-pill text-bg-danger" href="#"><i class="fas fa-times fa-fw"></i> Dead</a>
-					)}{' '}
+					<div class:list={['content', item.title && 'card']}>
+						{item.title &&
+							<h3 class="mb-2">
+								<Fragment set:html={item.title} />
+							</h3>
+						}
 
-					{item.opensource &&
-						<a class="badge rounded-pill text-bg-info" href="#"><i class="fas fa-code-branch fa-fw"></i> Open source</a>
-					}
-				</div>
+						{item.description &&
+							(typeof item.description == 'string' ? [item.description] : item.description).map(description =>
+								<p class="description">
+									<Fragment set:html={description} />
+								</p>
+						)}
 
-				<div class="misc">
-					<div class:list={['bullet', item.title ? 'bullet-lg' : undefined]}></div>
-					<div class="line"></div>
-				</div>
+						{item.links &&
+							<ul class="links mt-3 flex flex-wrap gap-2">
+								{item.links.map(link =>
+									<li>
+										<a href={link.href} class="btn btn-sm">
+											<Fragment set:html={link.title} />
+										</a>
+									</li>
+								)}
+							</ul>
+						}
 
-				<div class="content">
-					{item.title &&
-						<h4>
-							<Fragment set:html={item.title} />
-						</h4>
-					}
-
-					{item.description &&
-						(typeof item.description == 'string' ? [item.description] : item.description).map(description =>
-							<p class="description">
-								<Fragment set:html={description} />
-							</p>
-					)}
-
-					{item.links &&
-						<ul class="links">
-							{item.links.map(link =>
-								<li>
-									<a href={link.href}>
-										<Fragment set:html={link.title} />
-									</a>
-								</li>
+						{/* The first class of each chip is its search selector */}
+						<div class="mt-3 flex flex-wrap gap-1.5">
+							{category &&
+								<a class="badge chip text-fg!" href="#"><i class={`${category.icon} fa-fw`}></i> {category.label}</a>
+							}
+							{status &&
+								<a class="badge chip text-fg!" href="#"><i class={`${status.icon} fa-fw`}></i> {status.label}</a>
+							}
+							{item.opensource &&
+								<a class="badge chip text-fg!" href="#"><i class="fas fa-code-branch fa-fw"></i> Open source</a>
+							}
+							{groups.flatMap(group =>
+								(item[group.key] ?? []).map(value =>
+									<a class={`${group.className} chip`} href={`#${value}`} title={group.title}><i class={`${group.icon} fa-fw`}></i>{value}</a>
+								)
 							)}
-						</ul>
-					}
-
-					{item.languages &&
-						<p class="languages">
-							<i class="fas fa-code fa-fw" data-toggle="tooltip" data-placement="bottom" title="Languages"></i>
-							<Fragment set:html={' '} />
-							{item.languages.map((language, index) =>
-								<Fragment>
-									{index > 0 && ', '}
-									<a class="language" href={`#${language}`}>{language}</a>
-								</Fragment>
-							)}
-						</p>
-					}
-					{item.tools &&
-						<p class="tools">
-							<i class="fas fa-toolbox fa-fw" data-toggle="tooltip" data-placement="bottom" title="Tools"></i>
-							<Fragment set:html={' '} />
-							{item.tools.map((tool, index) =>
-								<Fragment>
-									{index > 0 && ', '}
-									<a class="tool" href={`#${tool}`}>{tool}</a>
-								</Fragment>
-							)}
-						</p>
-					}
-					{item.libraries &&
-						<p class="libraries">
-							<i class="fas fa-book fa-fw" data-toggle="tooltip" data-placement="bottom" title="Libraries"></i>
-							<Fragment set:html={' '} />
-							{item.libraries.map((library, index) =>
-								<Fragment>
-									{index > 0 && ', '}
-									<a class="library" href={`#${library}`}>{library}</a>
-								</Fragment>
-							)}
-						</p>
-					}
-
-					{item.tags &&
-						<p class="tags">
-							<i class="fas fa-tag fa-fw" data-toggle="tooltip" data-placement="bottom" title="Tags"></i>
-							<Fragment set:html={' '} />
-							{item.tags.map((tag, index) =>
-								<Fragment>
-									{index > 0 && ', '}
-									<a class="tag" href={`#${tag}`}>{tag}</a>
-								</Fragment>
-							)}
-						</p>
-					}
-				</div>
-			</div>
-		)}
+						</div>
+					</div>
+				</article>
+			)
+		})}
 	</div>
 }
 
 <style>
-.timeline-items { margin-bottom: 30px }
-.timeline-items > * + * { padding-top: 10px }
-.timeline-items > * > * { position: relative; display: table-cell; padding-right: 10px; vertical-align: top }
+.timeline-items > * { position: relative; padding: 0 0 1.75rem 1.75rem }
 
-.timeline-items > * > .date { width: 100px; padding-top: 2px; font-size: 13px; text-align: right }
-.timeline-items > * > .date > * { margin: 0 }
-.timeline-items > * > .date .badge { font-weight: 500 }
-.timeline-items > * > .misc .bullet {
-	background: #f0f0f0;
-	width: 7px;
-	height: 7px;
-	margin-top: 10px;
-	border: 1px solid #202020;
+/* Vertical line and bullet */
+.timeline-items > *::before,
+.timeline-items > *::after { content: ''; position: absolute; left: 0 }
+.timeline-items > *::before { top: .4rem; bottom: -.4rem; width: 2px; background: var(--color-line) }
+.timeline-items > *::after {
+	top: .4rem;
+	width: .75rem;
+	height: .75rem;
+	margin-left: -5px;
+	border: 2px solid var(--color-muted);
 	border-radius: 50%;
+	background: var(--color-bg);
 }
-.timeline-items > * > .misc .bullet.bullet-lg { margin-top: 8px; margin-left: -2px; width: 11px; height: 11px }
-.timeline-items > * > .misc .line {
-	position: absolute;
-	height: calc(100% + 3px);
-	top: 17px;
-	left: 3px;
-	border-left: 1px solid #bbb;
-	z-index: -1;
-}
-.timeline-items > * > .content > * { margin-bottom: 5px; font-size: 12px }
-.timeline-items > * > .content h4 { font-size: 20px }
-.timeline-items > * > .content p,
-.timeline-items > * > .content p a
-	{ color: #808080 }
-.timeline-items > * > .content p { display: inline-block; vertical-align: top }
-.timeline-items > * > .content .description { display: block; margin-top: 3px; margin-left: 0; color: #c0c0c0 }
-.timeline-items > * > .content p:not(.description) + p { margin-left: 5px }
-.timeline-items > * > .content ul { padding-left: 20px }
-.timeline-items:after {
-	position: absolute;
-	display: block;
-	width: 9px;
-	margin-top: 20px;
-	margin-left: 99px;
-	content: "";
-	border-top: 1px solid #bbb;
-}
+
+/* Transparent until hovered, so that the chips do not shift */
+a.chip { border: 1px solid transparent }
+a.chip:hover, a.chip:focus-visible { border-color: color-mix(in oklab, var(--color-line), var(--color-muted) 30%) }
+
+.description { font-size: .875rem; color: var(--color-muted) }
+.description + .description { margin-top: .25rem }
+.description :global(b) { color: var(--color-fg) }
+
+@media (min-width: 768px) {
+	.timeline-items > * { display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: 2rem; padding-left: 0 }
+	.timeline-items > *::before,
+	.timeline-items > *::after { left: 9rem }
+	.date { text-align: right } }
 </style>

@@ -10,10 +10,30 @@
 @plugin "@iconify/tailwind4";
 
 /* Custom theme configuration */
-@theme {
-	/* Custom theme variables */
-	/* Set your custom theme variables below.
-	   See the documentation for more information: https://tailwindcss.com/docs/theme */
+/* `light-dark()` follows the `color-scheme` set on the root element */
+@theme static {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+	/* Trailing comments: contrast ratio to `--color-bg`, as light / dark */
+	--color-bg: light-dark(#f4f4f4, #202020); /* page background */
+	--color-surface: light-dark(#ffffff, #282828); /* 1.10 / 1.11 */
+	--color-raised: light-dark(#dadada, #323232); /* 1.27 / 1.27 */
+	--color-line: light-dark(#d8d8d8, #404040); /* 1.30 / 1.57 */
+	--color-fg: light-dark(#232323, #f0f0f0); /* 14.29 / 14.30 */
+	--color-muted: light-dark(#434343, #c0c0c0); /* 9.00 / 8.96 */
+	--color-icon: light-dark(#353535, #d6d6d6); /* 11.15 / 11.21 */
+	--color-accent: light-dark(#296194, #50a0f0); /* 5.91 / 5.92 */
+
+	/* Border of hovered cards and buttons, lower in dark than a plain share of `muted` */
+	--color-line-hover: light-dark(color-mix(in srgb, var(--color-muted) 60%, var(--color-surface)), #767676); /* 2.97 / 3.59 */
+
+	/* Interactive backgrounds. Dark values are tuned by hand to stay visible */
+	/* Hover of cards and buttons, and resting icon boxes on a card */
+	--color-soft: light-dark(color-mix(in oklab, var(--color-raised) 50%, var(--color-surface)), #303030); /* 1.07 / 1.23 */
+	/* Icon boxes on a hovered card */
+	--color-soft-strong: light-dark(var(--color-raised), #383838); /* 1.27 / 1.39 */
+	/* Hover of links with no background of their own, such as the navbar */
+	--color-ghost: color-mix(in oklab, var(--color-raised) 50%, transparent); /* 1.12 / 1.12 */
 }
 
 /* Tailwind CSS utilities */

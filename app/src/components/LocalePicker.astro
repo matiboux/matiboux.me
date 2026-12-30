@@ -5,15 +5,20 @@ const flagIcons: Record<string, string> = {
 	en: 'icon-[twemoji--flag-united-kingdom]',
 	fr: 'icon-[twemoji--flag-france]',
 }
+
+const localeNames: Record<string, string> = {
+	en: 'English',
+	fr: 'Français',
+}
 ---
 
 <Fragment>
 	{getLocaleUrlList(Astro.url, Astro.currentLocale).map(({ locale, url }) =>
 		(
-			<a href={url} class="button">
+			<a href={url} class="button icon-btn align-middle" hreflang={locale} aria-label={localeNames[locale] ?? locale} title={localeNames[locale] ?? locale}>
 				{
 					flagIcons[locale]
-						? <span class={`icon ${flagIcons[locale]}`}></span>
+						? <span class={`icon size-5 ${flagIcons[locale]}`}></span>
 						: locale
 				}
 			</a>

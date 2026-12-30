@@ -21,7 +21,7 @@ export interface Props
 	author?: string | undefined
 	keywords?: string | string[] | undefined
 	generator?: boolean | undefined
-	themeColor?: string | undefined
+	themeColor?: { light: string, dark: string } | undefined
 	viewportScale?: number | undefined
 	favicon?: ImageMetadata | string | undefined
 	socialTitle?: string | I18nKeys | true | undefined
@@ -111,9 +111,9 @@ const formatsToType = {
 		{Astro.props.generator &&
 			<meta name="generator" content={Astro.generator} />
 		}
-		{Astro.props.themeColor &&
-			<meta name="theme-color" content={Astro.props.themeColor} />
-		}
+		{Astro.props.themeColor && (['light', 'dark'] as const).map(theme =>
+			<meta name="theme-color" content={Astro.props.themeColor![theme]} media={`(prefers-color-scheme: ${theme})`} data-theme-color={theme} />
+		)}
 
 		<!-- Social media -->
 		{socialTitle &&
@@ -134,6 +134,19 @@ const formatsToType = {
 		{Astro.props.socialTwitterCard &&
 			<meta name="twitter:card" content={Astro.props.socialTwitterCard} />
 		}
+
+		<!-- Apply the saved theme before the first paint -->
+		<script is:inline>
+			try {
+				const theme = localStorage.getItem('theme')
+				if (theme) {
+					document.documentElement.dataset.theme = theme
+					// The saved theme takes over the system preference of the browser theme colour
+					for (const meta of document.querySelectorAll('meta[data-theme-color]'))
+						meta.media = meta.dataset.themeColor === theme ? 'all' : 'not all'
+				}
+			} catch {}
+		</script>
 
 		<script is:inline defer src="https://u.mtbx.it/tw.js" data-website-id="0a7d9ca7-f9f3-46c0-baf6-d7d434f2cb05"></script>
 

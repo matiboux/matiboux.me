@@ -2,6 +2,9 @@
 # Build a site archive and publish it in a GitHub release, unless the release
 # pinned in 'archives/archives.json' already has it.
 #
+# The release tag is created on the source commit pinned in the Dockerfile of
+# the version.
+#
 # Usage: release_archive.sh <version>        (e.g. release_archive.sh v3)
 #
 # Requires docker, gh (authenticated) and jq.
@@ -14,6 +17,11 @@ cd "$(dirname -- "$0")/.."
 
 tag="$(jq -er --arg version "${version}" '.[$version]' archives/archives.json)"
 asset="site-${version}.tar.gz"
+commit="$(
+	sed -n "s/^ARG V[0-9]*_COMMIT='\([0-9a-f]\{40\}\)'\$/\1/p" "archives/${version}/Dockerfile" \
+	| head -n 1
+)"
+[ -n "${commit}" ] || { echo "No source commit pinned for '${version}'" >&2; exit 1; }
 
 if gh release view "${tag}" --json assets --jq '.assets[].name' 2> /dev/null \
 	| grep -qxF "${asset}"; then
@@ -41,7 +49,7 @@ if gh release view "${tag}" > /dev/null 2>&1; then
 else
 	gh release create "${tag}" "${tmp_dir}/${asset}" \
 		--title "Site archive ${version} (${tag})" \
-		--notes "Standalone build of the ${version} site, to be served from any base path once prefixed." \
-		--target "${GITHUB_SHA:-main}" \
+		--notes "Standalone build of the ${version} site, built from ${commit}." \
+		--target "${commit}" \
 		--latest=false
 fi

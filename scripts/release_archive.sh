@@ -28,7 +28,8 @@ compose() {
 		"$@"
 }
 compose build
-compose up
+# Fail if copying the files out of the container fails
+compose up --exit-code-from app
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT

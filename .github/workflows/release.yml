@@ -58,5 +58,6 @@ jobs:
           SOURCE_CONTEXT: ${{ github.workspace }}/source
           TAG: ${{ inputs.tag }}
         run: |
-          export SOURCE_COMMIT="$(git -C "${SOURCE_CONTEXT}" rev-parse HEAD)"
+          SOURCE_COMMIT="$(git -C "${SOURCE_CONTEXT}" rev-parse HEAD)"
+          export SOURCE_COMMIT
           sh scripts/release_archive.sh "${TAG}"

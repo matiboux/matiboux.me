@@ -1,39 +1,29 @@
 #!/bin/sh
-# Build a site archive and publish it in a GitHub release, unless the release
-# pinned in 'archives/archives.json' already has it.
+# Build a site archive from its git tag, and upload it to the GitHub release of
+# that tag. The release is created as a pre-release if it does not exist, and
+# an existing archive is replaced.
 #
-# The release tag is created on the source commit pinned in the Dockerfile of
-# the version.
+# Usage: release_archive.sh <tag>        (e.g. release_archive.sh v3)
 #
-# Usage: release_archive.sh <version>        (e.g. release_archive.sh v3)
+# The tag must exist, and match a folder in 'archives/'.
+# Set SOURCE_CONTEXT to build from a local checkout of the tag.
 #
-# Requires docker, gh (authenticated) and jq.
+# Requires docker and gh (authenticated).
 set -eu
 
-[ "$#" -eq 1 ] || { echo "Usage: ${0##*/} <version>" >&2; exit 1; }
-version="$1"
+[ "$#" -eq 1 ] || { echo "Usage: ${0##*/} <tag>" >&2; exit 1; }
+tag="$1"
 
 cd "$(dirname -- "$0")/.."
 
-tag="$(jq -er --arg version "${version}" '.[$version]' archives/archives.json)"
-asset="site-${version}.tar.gz"
-commit="$(
-	sed -n "s/^ARG V[0-9]*_COMMIT='\([0-9a-f]\{40\}\)'\$/\1/p" "archives/${version}/Dockerfile" \
-	| head -n 1
-)"
-[ -n "${commit}" ] || { echo "No source commit pinned for '${version}'" >&2; exit 1; }
+[ -d "./archives/${tag}" ] || { echo "No archive for tag '${tag}'" >&2; exit 1; }
+asset="site-${tag}.tar.gz"
 
-if gh release view "${tag}" --json assets --jq '.assets[].name' 2> /dev/null \
-	| grep -qxF "${asset}"; then
-	echo "Release '${tag}' already has '${asset}', nothing to do"
-	exit 0
-fi
-
-# Build the site into 'archives/<version>/dist'
+# Build the site into 'archives/<tag>/dist'
 compose() {
 	docker compose \
-		-f "./archives/${version}/docker-compose.yml" \
-		-f "./archives/${version}/docker-compose.cicd.yml" \
+		-f "./archives/${tag}/docker-compose.yml" \
+		-f "./archives/${tag}/docker-compose.cicd.yml" \
 		--env-file .env \
 		"$@"
 }
@@ -42,14 +32,17 @@ compose up
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT
-tar -czf "${tmp_dir}/${asset}" -C "./archives/${version}/dist" .
+tar -czf "${tmp_dir}/${asset}" -C "./archives/${tag}/dist" .
 
+# Archive releases are pre-releases, so that none is ever marked as latest
 if gh release view "${tag}" > /dev/null 2>&1; then
-	gh release upload "${tag}" "${tmp_dir}/${asset}"
+	gh release edit "${tag}" --prerelease
+	gh release upload "${tag}" "${tmp_dir}/${asset}" --clobber
 else
 	gh release create "${tag}" "${tmp_dir}/${asset}" \
-		--title "Site archive ${version} (${tag})" \
-		--notes "Standalone build of the ${version} site, built from ${commit}." \
-		--target "${commit}" \
-		--latest=false
+		--verify-tag \
+		--prerelease \
+		--latest=false \
+		--title "Site archive ${tag}" \
+		--notes "Standalone build of the ${tag} site, to be served from any base path once prefixed."
 fi

@@ -1,32 +1,39 @@
-name: Release Archives
+name: Release Archive
 
-# Publishes the site archives pinned in 'archives/archives.json' to GitHub releases.
-# Existing releases are left untouched.
+# Builds a site archive from its git tag, with the recipe in 'archives/' of the
+# branch the workflow runs on, and uploads it to the GitHub release of the tag.
+#
+# Run it with: gh workflow run release.yml -f tag=<tag>
 
 on:
 
-  # Run from the deploy workflow
-  workflow_call:
-
   # Run on manual triggers
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the site archive to build
+        required: true
+        type: choice
+        options:
+          - v1
+          - v2
+          - v3
 
 # Set default GITHUB_TOKEN permissions for the workflow
 permissions:
   contents: write
 
+# Set workflow concurrency rules
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+
 jobs:
 
   # Release job
   release:
-    name: Release ${{ matrix.version }}
+    name: Release ${{ inputs.tag }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-
-    strategy:
-      fail-fast: false
-      matrix:
-        version: [ v1, v2, v3 ]
 
     steps:
 
@@ -35,10 +42,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Checkout source files
+        uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          path: source
+          persist-credentials: false
+
       # Execution steps
 
       - name: Build and release the archive
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
-        run: sh scripts/release_archive.sh '${{ matrix.version }}'
+          SOURCE_CONTEXT: ${{ github.workspace }}/source
+          TAG: ${{ inputs.tag }}
+        run: |
+          export SOURCE_COMMIT="$(git -C "${SOURCE_CONTEXT}" rev-parse HEAD)"
+          sh scripts/release_archive.sh "${TAG}"

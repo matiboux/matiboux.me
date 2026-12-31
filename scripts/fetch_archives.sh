@@ -1,10 +1,12 @@
 #!/bin/sh
-# Download the site archives pinned in 'archives/archives.json', and extract each into
-# '<dir>/<version>', with its URLs prefixed by '/<version>'.
+# Download the site archives from their GitHub releases, and extract each into
+# '<dir>/<tag>', with its URLs prefixed by '/<tag>'.
+# There is one archive for each folder in 'archives/', released under the tag of
+# the same name.
 #
 # Usage: fetch_archives.sh <dir>
 #
-# Requires gh (authenticated), jq and node.
+# Requires gh (authenticated) and node.
 set -eu
 
 [ "$#" -eq 1 ] || { echo "Usage: ${0##*/} <dir>" >&2; exit 1; }
@@ -15,13 +17,12 @@ cd "$(dirname -- "$0")/.."
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 
-versions="$(jq -er 'keys[]' archives/archives.json)"
-for version in ${versions}; do
-	tag="$(jq -er --arg version "${version}" '.[$version]' archives/archives.json)"
-	asset="site-${version}.tar.gz"
+for dir in ./archives/*/; do
+	tag="$(basename "${dir}")"
+	asset="site-${tag}.tar.gz"
 	echo "Fetching '${asset}' from release '${tag}'..."
 	gh release download "${tag}" --pattern "${asset}" --dir "${tmp_dir}"
-	mkdir -p "${out_dir}/${version}"
-	tar -xzf "${tmp_dir}/${asset}" -C "${out_dir}/${version}"
-	node ./scripts/inject_base_prefix.mjs "${out_dir}/${version}" "/${version}"
+	mkdir -p "${out_dir}/${tag}"
+	tar -xzf "${tmp_dir}/${asset}" -C "${out_dir}/${tag}"
+	node ./scripts/inject_base_prefix.mjs "${out_dir}/${tag}" "/${tag}"
 done

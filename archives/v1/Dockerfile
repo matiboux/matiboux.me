@@ -1,6 +1,7 @@
 #syntax=docker/dockerfile:1
 
 # This Dockerfile uses the service folder as context.
+# It requires a 'source' build context, with the files of the v1 tag.
 
 
 # --
@@ -37,17 +38,12 @@ RUN apk add --no-cache \
 	apk cache clean && \
 	rm -rf /var/cache/apk/*
 
-# Download v1 source code from GitHub
-RUN wget -O app.tar.gz https://github.com/matiboux/matiboux.me/archive/refs/heads/v1.tar.gz && \
-	tar -xzf app.tar.gz --strip-components=1 && \
-	rm app.tar.gz
+# Copy v1 source code
+COPY --from=source --link / ./
 
-# Set baseurl to '/v1'
-RUN if grep -q '^baseurl:.*$' _config.yml; then \
-		sed -i 's/^baseurl:.*$/baseurl: \/v1/' _config.yml; \
-	else \
-		echo "baseurl: /v1" >> _config.yml; \
-	fi
+# Build standalone, without a base prefix
+RUN sed -i '/^baseurl:/d' _config.yml && \
+	printf '\nbaseurl: ""\n' >> _config.yml
 
 # Set theme to 'jekyll-theme-minimal'
 RUN if ! grep -q '^theme:.*$' _config.yml; then \
@@ -70,7 +66,7 @@ ENV APP_ENV=prod
 COPY --link ./nginx/default.conf.template /etc/nginx/templates/
 
 # Copy app production built files
-COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/v1/
+COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/
 
 # Set environment variables
 ARG NGINX_HOST='localhost'

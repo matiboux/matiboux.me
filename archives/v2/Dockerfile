@@ -1,6 +1,7 @@
 #syntax=docker/dockerfile:1
 
 # This Dockerfile uses the service folder as context.
+# It requires a 'source' build context, with the files of the v2 tag.
 
 
 # --
@@ -36,17 +37,12 @@ RUN apk add --no-cache \
 	apk cache clean && \
 	rm -rf /var/cache/apk/*
 
-# Download v2 source code from GitHub
-RUN wget -O app.tar.gz https://github.com/matiboux/matiboux.me/archive/refs/heads/v2.tar.gz && \
-	tar -xzf app.tar.gz --strip-components=1 && \
-	rm app.tar.gz
+# Copy v2 source code
+COPY --from=source --link / ./
 
-# Set baseurl to '/v2'
-RUN if grep -q '^baseurl:.*$' _config.yml; then \
-		sed -i 's/^baseurl:.*$/baseurl: \/v2/' _config.yml; \
-	else \
-		echo "baseurl: /v2" >> _config.yml; \
-	fi
+# Build standalone, without a base prefix
+RUN sed -i '/^baseurl:/d' _config.yml && \
+	printf '\nbaseurl: ""\n' >> _config.yml
 
 # Build application
 RUN jekyll build
@@ -64,7 +60,7 @@ ENV APP_ENV=prod
 COPY --link ./nginx/default.conf.template /etc/nginx/templates/
 
 # Copy app production built files
-COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/v2/
+COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/
 
 # Set environment variables
 ARG NGINX_HOST='localhost'

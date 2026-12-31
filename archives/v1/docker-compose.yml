@@ -1,6 +1,6 @@
-version: '3.4'
-
 # Services definition for building & deploying
+
+name: matiboux-me-v1
 
 services:
 
@@ -8,8 +8,11 @@ services:
     # Build
     image: ${IMAGES_PREFIX:-app}-v1:${DOCKER_TAG:-latest}
     build:
-      context: ./v1
+      context: .
       dockerfile: ./Dockerfile
+      additional_contexts:
+        # Source files to build, from the v1 tag by default
+        source: ${SOURCE_CONTEXT:-https://github.com/matiboux/matiboux.me.git#refs/tags/v1}
       target: app_prod
       args:
         PORT: ${HTTP_DOCKER_PORT:-8080}

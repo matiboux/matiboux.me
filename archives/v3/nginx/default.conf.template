@@ -33,11 +33,11 @@ server {
 	}
 
 	# Redirect client errors
-	error_page  404  /v3/404.html;
+	error_page  404  /404.html;
 
 	# Redirect server errors
-	error_page  500 502 503 504  /v3/50x.html;
-	location = /v3/50x.html {
+	error_page  500 502 503 504  /50x.html;
+	location = /50x.html {
 		root  /usr/share/nginx/html;
 	}
 }

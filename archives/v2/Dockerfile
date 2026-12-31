@@ -1,6 +1,7 @@
 #syntax=docker/dockerfile:1
 
 # This Dockerfile uses the service folder as context.
+# It requires a 'source' build context, with the files of the v2 tag.
 
 
 # --
@@ -36,11 +37,8 @@ RUN apk add --no-cache \
 	apk cache clean && \
 	rm -rf /var/cache/apk/*
 
-# Download v2 source code from GitHub, pinned to the last v2 commit
-ARG V2_COMMIT='1b18b187a027f998a7923f5d0f0e8aab7d4607cb'
-RUN wget -q -O app.tar.gz "https://github.com/matiboux/matiboux.me/archive/${V2_COMMIT}.tar.gz" && \
-	tar -xzf app.tar.gz --strip-components=1 && \
-	rm app.tar.gz
+# Copy v2 source code
+COPY --from=source --link / ./
 
 # Build standalone, without a base prefix
 RUN sed -i '/^baseurl:/d' _config.yml && \

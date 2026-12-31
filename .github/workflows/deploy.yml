@@ -26,7 +26,6 @@ on:
       - '.env'
       # Application files
       - 'app/**'
-      - 'archives/archives.json'
 
   # Run on manual triggers
   workflow_dispatch:
@@ -153,16 +152,6 @@ jobs:
           name: github-pages-app
           path: ./app/dist
 
-  # Release job
-  release:
-    name: Release
-    if: |
-      vars.CI_DISABLE_DEPLOYS != 'true'
-    # Set GITHUB_TOKEN permissions for the job
-    permissions:
-      contents: write
-    uses: ./.github/workflows/release.yml
-
   # Merge job
   merge:
     name: Merge
@@ -172,7 +161,6 @@ jobs:
     # Job dependencies
     needs:
       - build
-      - release
 
     steps:
 

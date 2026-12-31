@@ -41,12 +41,9 @@ RUN wget -O app.tar.gz https://github.com/matiboux/matiboux.me/archive/refs/head
 	tar -xzf app.tar.gz --strip-components=1 && \
 	rm app.tar.gz
 
-# Set baseurl to '/v2'
-RUN if grep -q '^baseurl:.*$' _config.yml; then \
-		sed -i 's/^baseurl:.*$/baseurl: \/v2/' _config.yml; \
-	else \
-		echo "baseurl: /v2" >> _config.yml; \
-	fi
+# Build standalone, without a base prefix
+RUN sed -i '/^baseurl:/d' _config.yml && \
+	printf '\nbaseurl: ""\n' >> _config.yml
 
 # Build application
 RUN jekyll build
@@ -64,7 +61,7 @@ ENV APP_ENV=prod
 COPY --link ./nginx/default.conf.template /etc/nginx/templates/
 
 # Copy app production built files
-COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/v2/
+COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/
 
 # Set environment variables
 ARG NGINX_HOST='localhost'

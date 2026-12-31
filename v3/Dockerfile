@@ -25,14 +25,6 @@ RUN wget -q -O app.tar.gz "https://github.com/matiboux/matiboux.me/archive/${V3_
 	tar -xzf app.tar.gz --strip-components=1 && \
 	rm app.tar.gz
 
-# Fix the locale picker and post links, which would repeat the base path
-RUN sed -i 's#getUrlWithoutLocale(pathname)#getUrlWithoutLocale(pathname.replace(/^\\/v3/, ""))#' \
-		./app/src/i18n/getLocaleUrlList.ts && \
-	sed -i 's#_url(post\.url)#_url(post.url.replace(/^\\/v3/, ""))#' \
-		./app/src/pages/posts.astro && \
-	grep -q 'pathname\.replace' ./app/src/i18n/getLocaleUrlList.ts && \
-	grep -q 'post\.url\.replace' ./app/src/pages/posts.astro
-
 
 # --
 # Prod build image
@@ -66,12 +58,8 @@ ARG GITHUB_REPOSITORY_URL=''
 ENV GITHUB_REPOSITORY_URL=${GITHUB_REPOSITORY_URL}
 ARG V3_COMMIT='4eab937df4525b4e5eab986a8a978baad6eecbd6'
 ENV GITHUB_SHA=${V3_COMMIT}
-# : Astro
-ARG ASTRO_SITE_URL=''
-ENV ASTRO_SITE_URL=${ASTRO_SITE_URL}
-ENV ASTRO_BASE_PATH='/v3'
 
-# Build application in dist/ directory
+# Build standalone application, without a base prefix, in dist/ directory
 RUN pnpm run build-only
 
 
@@ -87,7 +75,7 @@ ENV APP_ENV=prod
 COPY --link ./nginx/default.conf.template /etc/nginx/templates/
 
 # Copy app production built files
-COPY --from=app_prod_build --link /app/dist/ /usr/share/nginx/html/v3/
+COPY --from=app_prod_build --link /app/dist/ /usr/share/nginx/html/
 
 # Set environment variables
 ARG NGINX_HOST='localhost'

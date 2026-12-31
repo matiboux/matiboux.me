@@ -1,5 +1,5 @@
 #!/bin/sh
-# Download the site archives pinned in 'archives.json', and extract each into
+# Download the site archives pinned in 'archives/archives.json', and extract each into
 # '<dir>/<version>', with its URLs prefixed by '/<version>'.
 #
 # Usage: fetch_archives.sh <dir>
@@ -15,9 +15,9 @@ cd "$(dirname -- "$0")/.."
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT
 
-versions="$(jq -er 'keys[]' archives.json)"
+versions="$(jq -er 'keys[]' archives/archives.json)"
 for version in ${versions}; do
-	tag="$(jq -er --arg version "${version}" '.[$version]' archives.json)"
+	tag="$(jq -er --arg version "${version}" '.[$version]' archives/archives.json)"
 	asset="site-${version}.tar.gz"
 	echo "Fetching '${asset}' from release '${tag}'..."
 	gh release download "${tag}" --pattern "${asset}" --dir "${tmp_dir}"

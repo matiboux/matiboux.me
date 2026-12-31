@@ -1,6 +1,6 @@
 name: Release Archives
 
-# Publishes the site archives pinned in 'archives.json' to GitHub releases.
+# Publishes the site archives pinned in 'archives/archives.json' to GitHub releases.
 # Existing releases are left untouched.
 
 on:

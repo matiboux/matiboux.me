@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build a site archive and publish it in a GitHub release, unless the release
-# pinned in 'archives.json' already has it.
+# pinned in 'archives/archives.json' already has it.
 #
 # Usage: release_archive.sh <version>        (e.g. release_archive.sh v3)
 #
@@ -12,7 +12,7 @@ version="$1"
 
 cd "$(dirname -- "$0")/.."
 
-tag="$(jq -er --arg version "${version}" '.[$version]' archives.json)"
+tag="$(jq -er --arg version "${version}" '.[$version]' archives/archives.json)"
 asset="site-${version}.tar.gz"
 
 if gh release view "${tag}" --json assets --jq '.assets[].name' 2> /dev/null \
@@ -21,11 +21,11 @@ if gh release view "${tag}" --json assets --jq '.assets[].name' 2> /dev/null \
 	exit 0
 fi
 
-# Build the site into '<version>/dist'
+# Build the site into 'archives/<version>/dist'
 compose() {
 	docker compose \
-		-f "./docker-compose-${version}.yml" \
-		-f "./docker-compose-${version}.cicd.yml" \
+		-f "./archives/${version}/docker-compose.yml" \
+		-f "./archives/${version}/docker-compose.cicd.yml" \
 		--env-file .env \
 		"$@"
 }
@@ -34,7 +34,7 @@ compose up
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "${tmp_dir}"' EXIT
-tar -czf "${tmp_dir}/${asset}" -C "./${version}/dist" .
+tar -czf "${tmp_dir}/${asset}" -C "./archives/${version}/dist" .
 
 if gh release view "${tag}" > /dev/null 2>&1; then
 	gh release upload "${tag}" "${tmp_dir}/${asset}"

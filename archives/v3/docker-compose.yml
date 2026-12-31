@@ -1,12 +1,14 @@
 # Services definition for building & deploying
 
+name: matiboux-me-v3
+
 services:
 
   app:
     # Build
     image: ${IMAGES_PREFIX:-app}-v3:${DOCKER_TAG:-latest}
     build:
-      context: ./v3
+      context: .
       dockerfile: ./Dockerfile
       target: app_prod
       args:

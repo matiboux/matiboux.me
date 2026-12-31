@@ -36,8 +36,9 @@ RUN apk add --no-cache \
 	apk cache clean && \
 	rm -rf /var/cache/apk/*
 
-# Download v2 source code from GitHub
-RUN wget -O app.tar.gz https://github.com/matiboux/matiboux.me/archive/refs/heads/v2.tar.gz && \
+# Download v2 source code from GitHub, pinned to the last v2 commit
+ARG V2_COMMIT='1b18b187a027f998a7923f5d0f0e8aab7d4607cb'
+RUN wget -q -O app.tar.gz "https://github.com/matiboux/matiboux.me/archive/${V2_COMMIT}.tar.gz" && \
 	tar -xzf app.tar.gz --strip-components=1 && \
 	rm app.tar.gz
 

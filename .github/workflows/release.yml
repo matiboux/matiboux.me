@@ -1,0 +1,44 @@
+name: Release Archives
+
+# Publishes the site archives pinned in 'archives.json' to GitHub releases.
+# Existing releases are left untouched.
+
+on:
+
+  # Run from the deploy workflow
+  workflow_call:
+
+  # Run on manual triggers
+  workflow_dispatch:
+
+# Set default GITHUB_TOKEN permissions for the workflow
+permissions:
+  contents: write
+
+jobs:
+
+  # Release job
+  release:
+    name: Release ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [ v1, v2, v3 ]
+
+    steps:
+
+      # Initialization steps
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Execution steps
+
+      - name: Build and release the archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
+        run: sh scripts/release_archive.sh '${{ matrix.version }}'

@@ -34,18 +34,12 @@ on:
       - '.github/workflows/check.yml'
       - 'docker-compose.yml'
       - 'docker-compose.cicd.yml'
-      - 'docker-compose-v*.yml'
-      - '.github/workflows/release.yml'
       - '.github/actions/**'
       - 'scripts/**'
       - '.gitleaks-baseline.json'
       - '.env'
       # Application files
       - 'app/**'
-      - 'archives.json'
-      - 'v1/**'
-      - 'v2/**'
-      - 'v3/**'
 
   # Run on manual triggers
   workflow_dispatch:
@@ -132,43 +126,6 @@ jobs:
           [ -d ./app/dist ] && [ $(ls -1 ./app/dist | wc -l) -gt 0 ] \
             && echo 'Application files found' \
             || ( echo 'No application files found' && exit 1 )
-
-  # Build archives job
-  build-archives:
-    name: Build ${{ matrix.version }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    strategy:
-      fail-fast: false
-      matrix:
-        version: [ v1, v2, v3 ]
-
-    steps:
-
-      # Initialization steps
-
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      # Execution steps
-
-      - name: Build for production
-        env:
-          GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
-        run: |
-          # docker compose build & up
-          docker compose \
-            -f './docker-compose-${{ matrix.version }}.yml' \
-            -f './docker-compose-${{ matrix.version }}.cicd.yml' \
-            --env-file .env \
-            up --build
-
-      - name: Check application files
-        run: |
-          # Check that the base prefix can be injected, on a writable copy
-          cp -r './${{ matrix.version }}/dist' "${RUNNER_TEMP}/site"
-          node ./scripts/inject_base_prefix.mjs "${RUNNER_TEMP}/site" '/${{ matrix.version }}'
 
   # Test Unit job
   test-unit:

@@ -34,12 +34,15 @@ on:
       - '.github/workflows/check.yml'
       - 'docker-compose.yml'
       - 'docker-compose.cicd.yml'
+      - 'docker-compose-v3.yml'
+      - 'docker-compose-v3.cicd.yml'
       - '.github/actions/**'
       - 'scripts/**'
       - '.gitleaks-baseline.json'
       - '.env'
       # Application files
       - 'app/**'
+      - 'v3/**'
 
   # Run on manual triggers
   workflow_dispatch:
@@ -258,6 +261,73 @@ jobs:
         run: |
           # Check application files
           [ -d ./v2/dist ] && [ $(ls -1 ./v2/dist | wc -l) -gt 0 ] \
+            && echo 'Application files found' \
+            || ( echo 'No application files found' && exit 1 )
+
+  # Build v3 job
+  build-v3:
+    name: Build v3
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+
+      # Dependency steps
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Execution steps
+
+      - name: Pull dependencies
+        run: |
+          # docker compose pull --ignore-buildable
+          echo '::group::Pull details'
+          docker compose \
+            -f ./docker-compose-v3.yml -f ./docker-compose-v3.cicd.yml \
+            --env-file .env \
+            pull --ignore-buildable
+          echo '::endgroup::'
+
+      - name: Build for production
+        env:
+          # Build
+          BUILD_CHECK: 'true' # Run type checks
+          # Deployment
+          GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          VERSION_TAG: ${{ vars.VERSION_TAG }}
+          # Astro
+          ASTRO_SITE_URL: ${{ vars.ASTRO_SITE_URL }}
+          ASTRO_BASE_PATH: ${{ vars.ASTRO_BASE_PATH }}
+          ASTRO_ASSETS_PREFIX: ${{ vars.ASTRO_ASSETS_PREFIX }}
+          # Application
+          # (Add env vars for your application here.)
+        run: |
+          # docker compose build
+          echo '::group::Build details'
+          export DOCKER_UID="$(id -u)"
+          docker compose \
+            -f ./docker-compose-v3.yml -f ./docker-compose-v3.cicd.yml \
+            --env-file .env \
+            build
+          echo '::endgroup::'
+
+      - name: Copy application files
+        run: |
+          # docker compose up
+          echo '::group::Run details'
+          export DOCKER_UID="$(id -u)"
+          docker compose \
+            -f ./docker-compose-v3.yml -f ./docker-compose-v3.cicd.yml \
+            --env-file .env \
+            up
+          echo '::endgroup::'
+
+      - name: Check application files
+        run: |
+          # Check application files
+          [ -d ./v3/dist ] && [ $(ls -1 ./v3/dist | wc -l) -gt 0 ] \
             && echo 'Application files found' \
             || ( echo 'No application files found' && exit 1 )
 

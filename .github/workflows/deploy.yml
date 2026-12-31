@@ -21,18 +21,12 @@ on:
       - '.github/workflows/deploy.yml'
       - 'docker-compose.yml'
       - 'docker-compose.cicd.yml'
-      - 'docker-compose-v*.yml'
-      - '.github/workflows/release.yml'
       - 'scripts/fetch_archives.sh'
       - 'scripts/inject_base_prefix.mjs'
-      - 'scripts/release_archive.sh'
       - '.env'
       # Application files
       - 'app/**'
-      - 'archives.json'
-      - 'v1/**'
-      - 'v2/**'
-      - 'v3/**'
+      - 'archives/archives.json'
 
   # Run on manual triggers
   workflow_dispatch:

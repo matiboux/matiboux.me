@@ -34,14 +34,17 @@ on:
       - '.github/workflows/check.yml'
       - 'docker-compose.yml'
       - 'docker-compose.cicd.yml'
-      - 'docker-compose-v3.yml'
-      - 'docker-compose-v3.cicd.yml'
+      - 'docker-compose-v*.yml'
+      - '.github/workflows/release.yml'
       - '.github/actions/**'
       - 'scripts/**'
       - '.gitleaks-baseline.json'
       - '.env'
       # Application files
       - 'app/**'
+      - 'archives.json'
+      - 'v1/**'
+      - 'v2/**'
       - 'v3/**'
 
   # Run on manual triggers
@@ -130,206 +133,42 @@ jobs:
             && echo 'Application files found' \
             || ( echo 'No application files found' && exit 1 )
 
-  # Build v1 job
-  build-v1:
-    name: Build v1
+  # Build archives job
+  build-archives:
+    name: Build ${{ matrix.version }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [ v1, v2, v3 ]
+
     steps:
 
-      # Dependency steps
+      # Initialization steps
 
       - name: Checkout
         uses: actions/checkout@v7
 
       # Execution steps
 
-      - name: Pull dependencies
-        run: |
-          # docker compose pull --ignore-buildable
-          echo '::group::Pull details'
-          docker compose \
-            -f ./docker-compose-v1.yml -f ./docker-compose-v1.cicd.yml \
-            --env-file .env \
-            pull --ignore-buildable
-          echo '::endgroup::'
-
       - name: Build for production
         env:
-          # Build
-          BUILD_CHECK: 'true' # Run type checks
-          # Deployment
           GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
-          GITHUB_SHA: ${{ github.sha }}
-          VERSION_TAG: ${{ vars.VERSION_TAG }}
-          # Astro
-          ASTRO_SITE_URL: ${{ vars.ASTRO_SITE_URL }}
-          ASTRO_BASE_PATH: ${{ vars.ASTRO_BASE_PATH }}
-          ASTRO_ASSETS_PREFIX: ${{ vars.ASTRO_ASSETS_PREFIX }}
-          # Application
-          # (Add env vars for your application here.)
         run: |
-          # docker compose build
-          echo '::group::Build details'
-          export DOCKER_UID="$(id -u)"
+          # docker compose build & up
           docker compose \
-            -f ./docker-compose-v1.yml -f ./docker-compose-v1.cicd.yml \
+            -f './docker-compose-${{ matrix.version }}.yml' \
+            -f './docker-compose-${{ matrix.version }}.cicd.yml' \
             --env-file .env \
-            build
-          echo '::endgroup::'
-
-      - name: Copy application files
-        run: |
-          # docker compose up
-          echo '::group::Run details'
-          export DOCKER_UID="$(id -u)"
-          docker compose \
-            -f ./docker-compose-v1.yml -f ./docker-compose-v1.cicd.yml \
-            --env-file .env \
-            up
-          echo '::endgroup::'
+            up --build
 
       - name: Check application files
         run: |
-          # Check application files
-          [ -d ./v1/dist ] && [ $(ls -1 ./v1/dist | wc -l) -gt 0 ] \
-            && echo 'Application files found' \
-            || ( echo 'No application files found' && exit 1 )
-
-  # Build v2 job
-  build-v2:
-    name: Build v2
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-
-      # Dependency steps
-
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      # Execution steps
-
-      - name: Pull dependencies
-        run: |
-          # docker compose pull --ignore-buildable
-          echo '::group::Pull details'
-          docker compose \
-            -f ./docker-compose-v2.yml -f ./docker-compose-v2.cicd.yml \
-            --env-file .env \
-            pull --ignore-buildable
-          echo '::endgroup::'
-
-      - name: Build for production
-        env:
-          # Build
-          BUILD_CHECK: 'true' # Run type checks
-          # Deployment
-          GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
-          GITHUB_SHA: ${{ github.sha }}
-          VERSION_TAG: ${{ vars.VERSION_TAG }}
-          # Astro
-          ASTRO_SITE_URL: ${{ vars.ASTRO_SITE_URL }}
-          ASTRO_BASE_PATH: ${{ vars.ASTRO_BASE_PATH }}
-          ASTRO_ASSETS_PREFIX: ${{ vars.ASTRO_ASSETS_PREFIX }}
-          # Application
-          # (Add env vars for your application here.)
-        run: |
-          # docker compose build
-          echo '::group::Build details'
-          export DOCKER_UID="$(id -u)"
-          docker compose \
-            -f ./docker-compose-v2.yml -f ./docker-compose-v2.cicd.yml \
-            --env-file .env \
-            build
-          echo '::endgroup::'
-
-      - name: Copy application files
-        run: |
-          # docker compose up
-          echo '::group::Run details'
-          export DOCKER_UID="$(id -u)"
-          docker compose \
-            -f ./docker-compose-v2.yml -f ./docker-compose-v2.cicd.yml \
-            --env-file .env \
-            up
-          echo '::endgroup::'
-
-      - name: Check application files
-        run: |
-          # Check application files
-          [ -d ./v2/dist ] && [ $(ls -1 ./v2/dist | wc -l) -gt 0 ] \
-            && echo 'Application files found' \
-            || ( echo 'No application files found' && exit 1 )
-
-  # Build v3 job
-  build-v3:
-    name: Build v3
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-
-      # Dependency steps
-
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      # Execution steps
-
-      - name: Pull dependencies
-        run: |
-          # docker compose pull --ignore-buildable
-          echo '::group::Pull details'
-          docker compose \
-            -f ./docker-compose-v3.yml -f ./docker-compose-v3.cicd.yml \
-            --env-file .env \
-            pull --ignore-buildable
-          echo '::endgroup::'
-
-      - name: Build for production
-        env:
-          # Build
-          BUILD_CHECK: 'true' # Run type checks
-          # Deployment
-          GITHUB_REPOSITORY_URL: https://github.com/${{ github.repository }}
-          GITHUB_SHA: ${{ github.sha }}
-          VERSION_TAG: ${{ vars.VERSION_TAG }}
-          # Astro
-          ASTRO_SITE_URL: ${{ vars.ASTRO_SITE_URL }}
-          ASTRO_BASE_PATH: ${{ vars.ASTRO_BASE_PATH }}
-          ASTRO_ASSETS_PREFIX: ${{ vars.ASTRO_ASSETS_PREFIX }}
-          # Application
-          # (Add env vars for your application here.)
-        run: |
-          # docker compose build
-          echo '::group::Build details'
-          export DOCKER_UID="$(id -u)"
-          docker compose \
-            -f ./docker-compose-v3.yml -f ./docker-compose-v3.cicd.yml \
-            --env-file .env \
-            build
-          echo '::endgroup::'
-
-      - name: Copy application files
-        run: |
-          # docker compose up
-          echo '::group::Run details'
-          export DOCKER_UID="$(id -u)"
-          docker compose \
-            -f ./docker-compose-v3.yml -f ./docker-compose-v3.cicd.yml \
-            --env-file .env \
-            up
-          echo '::endgroup::'
-
-      - name: Check application files
-        run: |
-          # Check application files
-          [ -d ./v3/dist ] && [ $(ls -1 ./v3/dist | wc -l) -gt 0 ] \
-            && echo 'Application files found' \
-            || ( echo 'No application files found' && exit 1 )
+          # Check that the base prefix can be injected, on a writable copy
+          cp -r './${{ matrix.version }}/dist' "${RUNNER_TEMP}/site"
+          node ./scripts/inject_base_prefix.mjs "${RUNNER_TEMP}/site" '/${{ matrix.version }}'
 
   # Test Unit job
   test-unit:

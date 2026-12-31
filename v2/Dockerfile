@@ -64,7 +64,7 @@ ENV APP_ENV=prod
 COPY --link ./nginx/default.conf.template /etc/nginx/templates/
 
 # Copy app production built files
-COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/v1/
+COPY --from=app_prod_build --link /app/_site/ /usr/share/nginx/html/v2/
 
 # Set environment variables
 ARG NGINX_HOST='localhost'
